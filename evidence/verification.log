@@ -1,0 +1,16 @@
+PASS: APK, 589 members, raw assets, 4,381 Smali hashes, 18,767 regions, all ARM64 words, 27 routine source references, script hashes.
+{'ids': 61477, 'heap': 53404, 'immediates': 8073, 'class_layouts': 4249, 'functions': 4328, 'known_arity': 4328, 'fields': 850, 'field_ids': 337, 'dispatch': 47943, 'target_regions': 5392, 'slots': Counter({'ref': 143376, 'null': 101769, 'immediate': 29243}), 'strings_compared': 7908}
+{'closure_loads': 3665, 'closure_sources': 2215, 'closure_targets': 2627, 'dispatch_calls': 8166, 'dispatch_deltas': 8166, 'distinct_bases': 567, 'allocation_candidates': 1946, 'allocation_sites': 9969} [] [('0x6840b8', 1469), ('0x684050', 477)]
+unboxed objects 2295 {'ac': ['1A', '2A', '3A', '3E', 'CC', 'EC', 'EA', 'EV', 'VC'], 'days': [1, 60], 'weekdays': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], 'months': ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']}
+vectors 434 regions 30 distinct instructions 3282
+Matched 35 new ranges, 27 previous ranges, 38 unique storage fields across five models, 40 serialized key positions.
+Dart SDK version: 3.14.3 (stable) (Tue Dec 8 00:01:08 2026 -0800) on "linux_x64"
+Analyzing lib, test...
+No issues found!
+Pool values compared: 8538
+Offline checks: 115 passed. Total: 8653.
+ARM64 comparisons passed: 434
+Additional local checks passed: 83
+Generated: TEMP/models
+ARM64 comparisons passed: 434
+Additional local checks passed: 83

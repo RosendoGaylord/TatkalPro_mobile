@@ -1,0 +1,10 @@
+{
+  "closure_loads": 3665,
+  "closure_sources": 2215,
+  "closure_targets": 2627,
+  "dispatch_calls": 8166,
+  "dispatch_deltas": 8166,
+  "distinct_bases": 567,
+  "allocation_candidates": 1946,
+  "allocation_sites": 9969
+}

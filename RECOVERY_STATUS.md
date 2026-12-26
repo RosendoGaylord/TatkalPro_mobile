@@ -1,39 +1,47 @@
 # TatkalPro Mobile v1.0.25 recovery
 
-**P1 • 27 December 2026 • Partial source recovery**
+**P2 · 27 December 2026 · Partial source recovery**
 
-The [original release](https://github.com/RosendoGaylord/TatkalPro_mobile/releases/tag/v1.0.25) is preserved. The project now has a tested Dart subset, the Android bytecode in editable Smali, and a region index covering the compiled ARM64 image. A complete Flutter project and a build from recovered source remain open. No feature edits, licensing changes or live service tests were made.
+[Original APK release](https://github.com/RosendoGaylord/TatkalPro_mobile/releases/tag/v1.0.25) · [Offline tests](RECOVERY_TESTING.md) · [P1 baseline](P1_BASELINE.md) · [P0 baseline](P0_BASELINE.md)
 
-## What is recoverable
+**62 Dart routines reconstructed so far.** P2 adds 35 routines to the previous 27. Each has a distinct ARM64 region, a hash and a source alias. An offline Dart executable built successfully. Building a complete Android app from source still requires the remaining Flutter code, platform integration and project configuration.
 
-| Layer | Direct evidence | Remaining uncertainty |
+The recovery branch adds files and documentation. The original APK, main branch and release were left intact. No features were removed, disabled or replaced in the app. No phone storage, transactions, backend requests, licensing changes or runtime app tests were involved.
+
+## What was recovered
+
+| Area | Result | Confidence and gaps |
 |---|---|---|
-| APK | All 589 archive entries hash-checked against the original inventory | Release signing keys and the original build environment are outside this checkpoint |
-| Android | 4,381 Smali files and 22,688 method declarations. All files identical after Smali → DEX → Smali with Apktool 2.12.1 | The rebuilt DEX differs in bytes. Kotlin/Java source fidelity and device parity remain open |
-| App namespace | Three actual DEX classes with 22 declared methods. Fourteen Smali files define or reference this package | The fourth Java output from P0 was generated R. Obfuscated helpers also exist outside the package |
-| Android reassembly | An unsigned test package retained 585 byte-identical entries. The DEX changed and three original JAR signature files are absent in this test copy | The original signed APK remains intact. This experiment reuses the compiled Flutter image |
-| Flutter snapshot | A custom reader built against the matching Dart 3.14.3 SDK decoded the image twice with identical output | The SDK's snapshot format hash matched. Many library, class and function identifiers are obfuscated |
-| Machine code | All 18,767 instruction table regions indexed. All 1,169,528 words in the 4,678,112-byte indexed range compared to the original bytes | Regions include app, framework and runtime code. No reliable denominator for app source recovery |
-| Metadata | 4,249 class records including 630 top-level entries, 4,328 function objects at 3,764 unique entry points and 850 field records | 3,802 regions have code metadata. Only 509 of those expose a function owner through that table. These counts overlap |
-| Object pool | 22,170 entries indexed. Recovered Dart constants include 7,908 strings, 599 arrays and 31 map representations | Values with unresolved nested objects keep their class IDs in the private index |
-| Embedded scripts | 96 candidate strings totaling 329,241 UTF-8 bytes linked to 63 code regions. 57 parse as scripts or expressions, 39 need context or further classification | Candidates may be fragments. Parsing gives no proof of execution. The earlier 35-fragment scan was preliminary |
-| Packaged extension | Three JS files and their manifest retained exactly. All three scripts passed syntax checks | Integration with the browser remains unverified |
-| Dart logic | 27 routines reconstructed and individually linked to their original code ranges in [the ledger](evidence/dart_routines.tsv) | Chosen names, types and source structure are editorial. Behavior against the original app remains untested |
-| Server-side logic | No server source identified in this APK | Requires an independent backup or repository |
+| [Android baseline](P1_BASELINE.md) | The checkpoint retains the 589 original APK entries, all 4,381 Smali files, the previous Java output and the compiled Flutter image. All 18,767 ARM64 regions were rechecked against the APK. | The earlier Smali round trip matched. DEX bytes differed. The 13 reported JADX errors remain open. |
+| [P1 Dart](evidence/dart_routines.tsv) | 27 routines for catalog loading, formatting, validation, label mapping and browser preferences. P2 adds ARM64 comparisons for 12 of these. | See the previous baseline for inferred behavior. |
+| [P2 Dart](source/lib/local_models.dart) | 35 new routines for local passenger data, history, seat boards, calendar formatting, cached balances, recents and browser preferences. | 18 have bounded ARM64 comparisons. The remaining 17 have static evidence and Dart tests. [All P2 ranges](evidence/p2_routines.tsv) |
+| [Model fields](evidence/model_fields.tsv) | All 38 storage fields across five identified classes accounted for. The two passenger formats produce 40 serialized key positions in total across the six encoders. | Field sizes and offsets agree with the snapshot layouts. Source names are descriptive aliases. |
+| [Snapshot](evidence/graph_counts.json) | 61,477 IDs, including 53,404 heap objects and 8,073 immediate integers. All 143,376 object references in the exported slots resolve. All 7,908 previously decoded strings agree. | 4,249 class layouts, 4,328 function records with parameter counts and 850 field records include Dart and Flutter internals. Parameter counts may include implicit arguments. |
+| Numeric data | Repeated reads matched 7,670 unboxed 32-bit words in 2,295 objects. Of 451 immediate pool words, 431 repeated exactly. Only IDs are retained for the 20 that varied. | Calendar constants include one and sixty days plus a nine-entry class set. These describe this APK version. |
+| [Calls](evidence/calls.json) | 47,943 dispatch slots map into 5,392 regions. Recovered offsets at 8,166 dispatch sites, 3,665 function loads and 9,969 possible object allocation sites. | A runtime receiver is needed to identify the actual destination. Loading a function does not establish execution. |
+| Embedded scripts | The P1 archive preserves 96 candidate fragments, three packaged extension scripts and their manifest. | Fragment boundaries and runtime assembly remain incomplete. |
 
-## What the tests establish
+## Specific behavior retained
 
-Dart 3.14.3 reported no analyzer issues. The full checkpoint passed 115 offline checks and 8,538 value comparisons against the pool export. The public subset passed the same 115 checks and 74 comparisons for its selected constants. These are separate runs of the same tests. They cover catalog parsing (8,989 station rows and 6,176 train rows), caching, mapping defaults, text formatting, local validation and browser preference behavior.
+- Passenger data has a two-field history form and a five-field full form. Defaults include age 25. History defaults to FAILED and retains extra fields inside passenger records.
+- A nonempty PNR clears the failure reason when creating a history entry. The local success path checks for an existing PNR. The cancellation path updates all matching rows, or appends a minimal entry if none matches. Tests use synthetic records only.
+- The seat board timestamp stays nullable and supports pre-epoch values. The cache model retains both preference formats, the selected key, the seat class and the observed version check. R17533 contains a cache reset when the marker differs from 1. Only a temporary in-memory store was used to test this path. The checkpoint does not connect it to Android.
+- The reconstructed preferences interface and injected clock support offline testing. Native preference failures, asynchronous races, cache tie ordering, malformed input, and UI updates need comparison with an original device run.
 
-The original ARM64 routines were not executed. Several indirect calls are inferred, especially the date parser's filter, extra train ordering and duplicate handling, and asynchronous preferences. The tests check the reconstruction against explicit expectations. The machine-code comparison checks preservation. Neither establishes full runtime parity.
+## Verification and limits
 
-JADX's 13 reported errors remain open. The 294 marked Java files contain 8 occurrences of its error marker and 513 occurrences of its undecompiled-method marker. The complete Smali layer preserves the underlying instructions for further work.
+[434 comparisons](source/test/fixtures/arm64.json) passed for synthetic cases derived from **30 regions** using isolated ARM64 emulation. The emulator reached 3,282 distinct instruction addresses. It modeled runtime services including allocation, collection operations, selected string calls and clock access. See the [probe log](evidence/arm64_probes.json) and [testing notes](RECOVERY_TESTING.md). The original application was never launched.
 
-## Remaining work
+The same 434 comparisons and 83 additional checks passed in the Dart VM and as a compiled Linux executable. The 115 earlier checks passed again. The archive compared 8,538 pool values and the public subset compared 74. Repeated runs are counted once.
 
-1. Recover more method boundaries, resolve indirect calls and use original debug symbols or obfuscation maps if available. Keep unresolved names as recovered IDs.
-2. Compare remaining script fragments with their construction sites. Preserve gaps where runtime values are missing.
-3. Recover Flutter widgets, state transitions, platform channels and dependencies. Restore project configuration and build from reconstructed source.
-4. Compare offline behavior with the untouched app before claiming equivalence. Obtain separate owner approval for any feature change.
+## Can the entire project be recovered?
 
-The public branch contains the reviewed subset. The private checkpoint retains full dumps and the untouched input. The original P0 report is retained in [P0_BASELINE.md](P0_BASELINE.md).
+Exact original source recovery remains uncertain. The inspected repository has main and this recovery branch. Its Actions artifact list was empty at this check. The release contains obfuscated AOT code. Original comments, project paths, unused code, source names, signing material, and server implementation cannot be inferred reliably from it. A source backup, older checkout, build workspace, debug symbols or the matching obfuscation map could substantially improve the result. A server backup would need separate verification.
+
+No defensible overall percentage is available. The 18,767 regions mix application, framework and runtime code. The 62 tracked reconstructions are a count of identified routines. A complete Flutter build and end-to-end equivalence are still unverified.
+
+### Remaining work
+
+1. Trace remaining app-owned state and widget methods using the receiver, allocation and closure indexes. Keep unresolved IDs.
+2. Recover platform channels, dependency versions and Flutter build configuration. Keep the compiled baseline for comparisons.
+3. Compare local data and UI flows against a separate offline test installation. Review any proposed feature changes with the owner first.

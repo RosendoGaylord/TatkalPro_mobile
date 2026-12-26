@@ -1,0 +1,40 @@
+{
+  "ac": [
+    "1A",
+    "2A",
+    "3A",
+    "3E",
+    "CC",
+    "EC",
+    "EA",
+    "EV",
+    "VC"
+  ],
+  "days": [
+    1,
+    60
+  ],
+  "weekdays": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+  ],
+  "months": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ]
+}
