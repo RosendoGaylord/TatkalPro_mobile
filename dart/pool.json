@@ -1,0 +1,594 @@
+{
+ "31": {
+  "offset": "108",
+  "type": 1,
+  "class": 95,
+  "string": ""
+ },
+ "485": {
+  "offset": "f38",
+  "type": 1,
+  "class": 95,
+  "string": "/"
+ },
+ "1149": {
+  "offset": "23f8",
+  "type": 1,
+  "class": 95,
+  "string": "\n"
+ },
+ "1231": {
+  "offset": "2688",
+  "type": 1,
+  "class": 95,
+  "string": ")"
+ },
+ "1528": {
+  "offset": "2fd0",
+  "type": 1,
+  "class": 95,
+  "string": "|"
+ },
+ "1766": {
+  "offset": "3740",
+  "type": 1,
+  "class": 95,
+  "string": "browser_engine"
+ },
+ "1767": {
+  "offset": "3748",
+  "type": 1,
+  "class": 95,
+  "string": "gecko"
+ },
+ "1768": {
+  "offset": "3750",
+  "type": 1,
+  "class": 95,
+  "string": "webview"
+ },
+ "1809": {
+  "offset": "3898",
+  "type": 1,
+  "class": 95,
+  "string": "CREDIT_CARD"
+ },
+ "1864": {
+  "offset": "3a50",
+  "type": 1,
+  "class": 95,
+  "string": "M"
+ },
+ "1872": {
+  "offset": "3a90",
+  "type": 1,
+  "class": 95,
+  "string": "Veg"
+ },
+ "3259": {
+  "offset": "65e8",
+  "type": 1,
+  "class": 95,
+  "string": "0"
+ },
+ "9000": {
+  "offset": "11950",
+  "type": 1,
+  "class": 95,
+  "string": " or "
+ },
+ "9725": {
+  "offset": "12ff8",
+  "type": 1,
+  "class": 95,
+  "string": "UPI"
+ },
+ "11005": {
+  "offset": "157f8",
+  "type": 1,
+  "class": 88,
+  "pairs": [
+   [
+    "PREMIUM_TATKAL",
+    "PREMIUM TATKAL"
+   ],
+   [
+    "LOWER_BERTH",
+    "LOWER BERTH"
+   ]
+  ]
+ },
+ "11007": {
+  "offset": "15808",
+  "type": 1,
+  "class": 95,
+  "string": "assets/stations.txt"
+ },
+ "11317": {
+  "offset": "161b8",
+  "type": 1,
+  "class": 88,
+  "pairs": [
+   [
+    "TATKAL",
+    "Tatkal"
+   ],
+   [
+    "GENERAL",
+    "General"
+   ],
+   [
+    "LADIES",
+    "Ladies"
+   ],
+   [
+    "PREMIUM_TATKAL",
+    "Prem Tatkal"
+   ],
+   [
+    "LOWER_BERTH",
+    "Lower Berth/Sr. Citizen"
+   ]
+  ]
+ },
+ "11681": {
+  "offset": "16d18",
+  "type": 1,
+  "class": 95,
+  "string": "assets/trains.txt"
+ },
+ "11682": {
+  "offset": "16d20",
+  "type": 1,
+  "class": 95,
+  "string": "extra_trains"
+ },
+ "11771": {
+  "offset": "16fe8",
+  "type": 1,
+  "class": 95,
+  "string": "Enter the name as printed on the card"
+ },
+ "11772": {
+  "offset": "16ff0",
+  "type": 1,
+  "class": 95,
+  "string": "Name is too short"
+ },
+ "11773": {
+  "offset": "16ff8",
+  "type": 1,
+  "class": 95,
+  "string": "^[A-Za-z][A-Za-z .]*$"
+ },
+ "11774": {
+  "offset": "17000",
+  "type": 1,
+  "class": 95,
+  "string": "Use letters and spaces only"
+ },
+ "11775": {
+  "offset": "17008",
+  "type": 1,
+  "class": 95,
+  "string": "Enter the CVV"
+ },
+ "11776": {
+  "offset": "17010",
+  "type": 1,
+  "class": 95,
+  "string": "CVV must be "
+ },
+ "11777": {
+  "offset": "17018",
+  "type": 1,
+  "class": 95,
+  "string": " digits"
+ },
+ "11778": {
+  "offset": "17020",
+  "type": 1,
+  "class": 95,
+  "string": "Amex"
+ },
+ "11779": {
+  "offset": "17028",
+  "type": 1,
+  "class": 95,
+  "string": "^3[47]"
+ },
+ "11780": {
+  "offset": "17030",
+  "type": 1,
+  "class": 95,
+  "string": "^4"
+ },
+ "11781": {
+  "offset": "17038",
+  "type": 1,
+  "class": 95,
+  "string": "VISA"
+ },
+ "11782": {
+  "offset": "17040",
+  "type": 1,
+  "class": 95,
+  "string": "^(5[1-5]|2(2[2-9]|[3-6]\\d|7[01]|720))"
+ },
+ "11783": {
+  "offset": "17048",
+  "type": 1,
+  "class": 95,
+  "string": "Mastercard"
+ },
+ "11784": {
+  "offset": "17050",
+  "type": 1,
+  "class": 95,
+  "string": "^(60|65|81|82|508|353|356)"
+ },
+ "11785": {
+  "offset": "17058",
+  "type": 1,
+  "class": 95,
+  "string": "RuPay"
+ },
+ "11786": {
+  "offset": "17060",
+  "type": 1,
+  "class": 95,
+  "string": "^3(0[0-5]|[689])"
+ },
+ "11787": {
+  "offset": "17068",
+  "type": 1,
+  "class": 95,
+  "string": "Diners"
+ },
+ "11788": {
+  "offset": "17070",
+  "type": 1,
+  "class": 95,
+  "string": "^(50|5[6-9]|6)"
+ },
+ "11789": {
+  "offset": "17078",
+  "type": 1,
+  "class": 95,
+  "string": "Maestro"
+ },
+ "11790": {
+  "offset": "17080",
+  "type": 1,
+  "class": 95,
+  "string": "\\D"
+ },
+ "11791": {
+  "offset": "17088",
+  "type": 1,
+  "class": 95,
+  "string": "Enter the expiry as MM/YY"
+ },
+ "11792": {
+  "offset": "17090",
+  "type": 1,
+  "class": 95,
+  "string": "Expiry must be MM/YY, e.g. 11/31"
+ },
+ "11793": {
+  "offset": "17098",
+  "type": 1,
+  "class": 95,
+  "string": "Month must be 01 to 12"
+ },
+ "11794": {
+  "offset": "170a0",
+  "type": 1,
+  "class": 95,
+  "string": "This card has expired"
+ },
+ "11795": {
+  "offset": "170a8",
+  "type": 1,
+  "class": 95,
+  "string": "Check the expiry year"
+ },
+ "11796": {
+  "offset": "170b0",
+  "type": 1,
+  "class": 95,
+  "string": "[^0-9]+"
+ },
+ "11798": {
+  "offset": "170c0",
+  "type": 1,
+  "class": 95,
+  "string": "Enter the card number"
+ },
+ "11799": {
+  "offset": "170c8",
+  "type": 1,
+  "class": 95,
+  "string": "Card"
+ },
+ "11800": {
+  "offset": "170d0",
+  "type": 1,
+  "class": 95,
+  "string": " number must be "
+ },
+ "11801": {
+  "offset": "170d8",
+  "type": 1,
+  "class": 95,
+  "string": " digits (you entered "
+ },
+ "11802": {
+  "offset": "170e0",
+  "type": 1,
+  "class": 96,
+  "string": "Card number is not valid \u2014 please check the digits"
+ },
+ "12704": {
+  "offset": "18d10",
+  "type": 1,
+  "class": 95,
+  "string": "EWALLET_CC"
+ },
+ "12913": {
+  "offset": "19398",
+  "type": 1,
+  "class": 88,
+  "pairs": [
+   [
+    "LB",
+    "Lower"
+   ],
+   [
+    "MB",
+    "Middle"
+   ],
+   [
+    "UB",
+    "Upper"
+   ],
+   [
+    "SL",
+    "Side Lower"
+   ],
+   [
+    "SU",
+    "Side Upper"
+   ],
+   [
+    "NO",
+    "No Pref"
+   ]
+  ]
+ },
+ "12915": {
+  "offset": "193a8",
+  "type": 1,
+  "class": 88,
+  "pairs": [
+   [
+    "M",
+    "Male"
+   ],
+   [
+    "F",
+    "Female"
+   ],
+   [
+    "T",
+    "Transgender"
+   ]
+  ]
+ },
+ "14768": {
+  "offset": "1cd90",
+  "type": 1,
+  "class": 95,
+  "string": "CC"
+ },
+ "14769": {
+  "offset": "1cd98",
+  "type": 1,
+  "class": 95,
+  "string": "DEBIT_CARD"
+ },
+ "14770": {
+  "offset": "1cda0",
+  "type": 1,
+  "class": 95,
+  "string": "EWALLET_DC"
+ },
+ "14771": {
+  "offset": "1cda8",
+  "type": 1,
+  "class": 95,
+  "string": "DC"
+ },
+ "14789": {
+  "offset": "1ce38",
+  "type": 1,
+  "class": 95,
+  "string": "Male"
+ },
+ "14790": {
+  "offset": "1ce40",
+  "type": 1,
+  "class": 95,
+  "string": "F"
+ },
+ "14791": {
+  "offset": "1ce48",
+  "type": 1,
+  "class": 95,
+  "string": "Female"
+ },
+ "14792": {
+  "offset": "1ce50",
+  "type": 1,
+  "class": 95,
+  "string": "Transgender"
+ },
+ "14793": {
+  "offset": "1ce58",
+  "type": 1,
+  "class": 95,
+  "string": "{name:\""
+ },
+ "14794": {
+  "offset": "1ce60",
+  "type": 1,
+  "class": 95,
+  "string": "\",age:\""
+ },
+ "14795": {
+  "offset": "1ce68",
+  "type": 1,
+  "class": 95,
+  "string": "\",gender:\""
+ },
+ "14796": {
+  "offset": "1ce70",
+  "type": 1,
+  "class": 95,
+  "string": "\",berth:\""
+ },
+ "14797": {
+  "offset": "1ce78",
+  "type": 1,
+  "class": 95,
+  "string": "\",catering:\""
+ },
+ "14798": {
+  "offset": "1ce80",
+  "type": 1,
+  "class": 95,
+  "string": "\"}"
+ },
+ "14799": {
+  "offset": "1ce88",
+  "type": 1,
+  "class": 88,
+  "pairs": [
+   [
+    "LB",
+    "Lower Berth"
+   ],
+   [
+    "MB",
+    "Middle Berth"
+   ],
+   [
+    "UB",
+    "Upper Berth"
+   ],
+   [
+    "SL",
+    "Side Lower"
+   ],
+   [
+    "SU",
+    "Side Upper"
+   ],
+   [
+    "NO",
+    "No Preference"
+   ]
+  ]
+ },
+ "14800": {
+  "offset": "1ce90",
+  "type": 1,
+  "class": 95,
+  "string": "Lower Berth"
+ },
+ "14922": {
+  "offset": "1d260",
+  "type": 1,
+  "class": 95,
+  "string": "\",cateringRaw:\""
+ },
+ "14923": {
+  "offset": "1d268",
+  "type": 1,
+  "class": 88,
+  "pairs": [
+   [
+    "Veg",
+    "Veg"
+   ],
+   [
+    "Non-Veg",
+    "Non Veg"
+   ],
+   [
+    "Jain Meal",
+    "Jain Meal"
+   ],
+   [
+    "Veg (Diabetic)",
+    "Veg (Diabetic)"
+   ],
+   [
+    "Non Veg (Diabetic)",
+    "Non Veg (Diabetic)"
+   ]
+  ]
+ },
+ "14924": {
+  "offset": "1d270",
+  "type": 1,
+  "class": 88,
+  "pairs": [
+   [
+    "LB",
+    "Lower"
+   ],
+   [
+    "MB",
+    "Middle"
+   ],
+   [
+    "UB",
+    "Upper"
+   ],
+   [
+    "SL",
+    "Side Lower"
+   ],
+   [
+    "SU",
+    "Side Upper"
+   ],
+   [
+    "NO",
+    "No Preference"
+   ]
+  ]
+ },
+ "14925": {
+  "offset": "1d278",
+  "type": 1,
+  "class": 95,
+  "string": "Lower"
+ },
+ "14926": {
+  "offset": "1d280",
+  "type": 1,
+  "class": 88,
+  "pairs": [
+   [
+    "PHONEPE",
+    "PhonePe"
+   ],
+   [
+    "PAYTM",
+    "Paytm"
+   ]
+  ]
+ }
+}

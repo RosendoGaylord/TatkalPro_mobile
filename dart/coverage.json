@@ -1,0 +1,20 @@
+{
+ "words": 1169528,
+ "pool_loads": 50570,
+ "direct_calls": 95741,
+ "classes_incl_top": 4249,
+ "heap_strings": 13349,
+ "functions": 4328,
+ "unique_function_entrypoints": 3764,
+ "regions_with_heap_function": 3764,
+ "fields": 850,
+ "pool": 22170,
+ "pool_strings": 7908,
+ "regions": 18767,
+ "has_code_metadata": 3802,
+ "regions_with_code_function_owner": 509,
+ "distinct_pool_refs": 17909,
+ "mapped_bytes": 4678112,
+ "snapshot_objects": 61477,
+ "snapshot_clusters": 623
+}

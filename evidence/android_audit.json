@@ -1,0 +1,31 @@
+{
+  "original": {
+    "sha256": "d12716adbc86d40bc10e8f6bb5dc3207943fd7828c61142e1bffd7dd2876b035",
+    "class_defs": 4381,
+    "method_ids_including_references": 28159
+  },
+  "reassembled": {
+    "sha256": "b698dec646399892ef514d0968c3d7076d485b81dbd5f714ef00e94574b68c04",
+    "class_defs": 4381,
+    "method_ids_including_references": 28159
+  },
+  "absent_in_unsigned_copy": [
+    "META-INF/ANDROID.RSA",
+    "META-INF/ANDROID.SF",
+    "META-INF/MANIFEST.MF"
+  ],
+  "changed_entries": [
+    "classes.dex"
+  ],
+  "identical_entries": 585,
+  "files": 4381,
+  "same": 4381,
+  "methods": 22688,
+  "app_methods": 22,
+  "direct_reference_files": 14,
+  "jadx_flags": [
+    294,
+    8,
+    513
+  ]
+}

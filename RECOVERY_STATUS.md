@@ -1,54 +1,39 @@
-# TatkalPro Mobile v1.0.25 — Recovery Status
+# TatkalPro Mobile v1.0.25 recovery
 
-**Date:** 2026-12-27 (IST)  
-**Stage:** P0 — Artifact preservation, inventory and preliminary DEX decompilation  
-**Overall status:** Partial recovery; original buildable Flutter project not yet restored.  
-**Policy:** Recovery First, Modification Later. Preserve every original component; do not remove, disable, replace, or redesign any functionality without explicit approval.
+**P1 • 27 December 2026 • Partial source recovery**
 
-## Verified input
+The [original release](https://github.com/RosendoGaylord/TatkalPro_mobile/releases/tag/v1.0.25) is preserved. The project now has a tested Dart subset, the Android bytecode in editable Smali, and a region index covering the compiled ARM64 image. A complete Flutter project and a build from recovered source remain open. No feature edits, licensing changes or live service tests were made.
 
-- Repository: https://github.com/RosendoGaylord/TatkalPro_mobile
-- Release: https://github.com/RosendoGaylord/TatkalPro_mobile/releases/tag/v1.0.25
-- APK: `TatkalPro_1.0.25.apk`, 103,904,589 bytes
-- SHA-256: `4c8de2552fdf72df25c4495ac298bd762e987af3bb4a2fca446a3db600fb34de` — downloaded APK **matches** GitHub release metadata.
-- ZIP CRC: verified all entries; no errors.
-- All 589 archive entries extracted and SHA-256 inventoried; total uncompressed size 223,415,851 bytes.
-- Release tag source tree contains only README.md.
-- Application ID: `com.jpttechnologies.tatkalpro`; versionName 1.0.25; versionCode 517805; min SDK 26; target SDK 36.
-- Kotlin tooling metadata records Kotlin 2.4.20, Gradle 9.5.0 and Java compatibility 17.
+## What is recoverable
 
-## Evidence and recovery matrix
+| Layer | Direct evidence | Remaining uncertainty |
+|---|---|---|
+| APK | All 589 archive entries hash-checked against the original inventory | Release signing keys and the original build environment are outside this checkpoint |
+| Android | 4,381 Smali files and 22,688 method declarations. All files identical after Smali → DEX → Smali with Apktool 2.12.1 | The rebuilt DEX differs in bytes. Kotlin/Java source fidelity and device parity remain open |
+| App namespace | Three actual DEX classes with 22 declared methods. Fourteen Smali files define or reference this package | The fourth Java output from P0 was generated R. Obfuscated helpers also exist outside the package |
+| Android reassembly | An unsigned test package retained 585 byte-identical entries. The DEX changed and three original JAR signature files are absent in this test copy | The original signed APK remains intact. This experiment reuses the compiled Flutter image |
+| Flutter snapshot | A custom reader built against the matching Dart 3.14.3 SDK decoded the image twice with identical output | The SDK's snapshot format hash matched. Many library, class and function identifiers are obfuscated |
+| Machine code | All 18,767 instruction table regions indexed. All 1,169,528 words in the 4,678,112-byte indexed range compared to the original bytes | Regions include app, framework and runtime code. No reliable denominator for app source recovery |
+| Metadata | 4,249 class records including 630 top-level entries, 4,328 function objects at 3,764 unique entry points and 850 field records | 3,802 regions have code metadata. Only 509 of those expose a function owner through that table. These counts overlap |
+| Object pool | 22,170 entries indexed. Recovered Dart constants include 7,908 strings, 599 arrays and 31 map representations | Values with unresolved nested objects keep their class IDs in the private index |
+| Embedded scripts | 96 candidate strings totaling 329,241 UTF-8 bytes linked to 63 code regions. 57 parse as scripts or expressions, 39 need context or further classification | Candidates may be fragments. Parsing gives no proof of execution. The earlier 35-fragment scan was preliminary |
+| Packaged extension | Three JS files and their manifest retained exactly. All three scripts passed syntax checks | Integration with the browser remains unverified |
+| Dart logic | 27 routines reconstructed and individually linked to their original code ranges in [the ledger](evidence/dart_routines.tsv) | Chosen names, types and source structure are editorial. Behavior against the original app remains untested |
+| Server-side logic | No server source identified in this APK | Requires an independent backup or repository |
 
-| Component | Observed evidence | Current recovery | Feasibility / limitation |
-| --- | --- | --- | --- |
-| Original APK | Matching SHA-256 and CRC | Exact archive preserved | Complete byte-level artifact, not original source |
-| Android resources | 463 res entries, binary manifest and resources.arsc | Exact originals extracted; JADX resource decode produced 703 output files (includes copied assets and libraries) | Resource layout and values broadly recoverable; original build files and source names may be missing |
-| Android bytecode | One classes.dex (4,721,656 bytes) | Exact DEX preserved; JADX 1.5.2 generated 3,589 .java output files | Java-like decompilation, not exact Kotlin/Java source; unresolved methods need bytecode comparison |
-| App-specific Android code | Four Java output files under app namespace: MainActivity, RailHelperService, PaymentKeepAlive, R | Decompiled output preserved; R is generated resource code | Behavior reconstruction possible; completeness and compilation unverified |
-| Flutter app logic | ARM64 libapp.so (6,882,264 bytes); Dart snapshot text/data/build ID exports | Exact compiled AOT image preserved; no Dart source recovered yet | Native snapshot analysis and reconstruction needed. Exact original Dart text/comments/identifiers not guaranteed |
-| Flutter runtime | libflutter.so; runtime string indicates Dart 3.14.3 stable, android_arm64 | Exact binary preserved | Identify compatible tooling and dependencies; runtime is not app source |
-| Gecko/native browser components | libxul.so, omni.ja and other native libraries | All 19 native library entries and browser assets preserved | Preserve binaries; reconstruct integration rather than claim original engine source was recovered |
-| Bundled web extension | assets/tpext/content.js, rzp.js, upi.js, manifest.json | All four files extracted byte-for-byte | Distributed scripts/config available exactly; no originals prior to minification or build processing guaranteed |
-| Data assets | stations.txt and trains.txt | Extracted byte-for-byte | Exact packaged data retained |
-| Remote backend/server source | No server-side source established from the artifact | Not recovered | Requires original server repository, backup or authorized deployment source |
-| Signing/build configuration | Release bytes and metadata | Original build project and signing private key not recovered | Signing private key cannot be derived from APK signature; use authorized key backup if needed |
+## What the tests establish
 
-## Decompiler diagnostics
+Dart 3.14.3 reported no analyzer issues. The full checkpoint passed 115 offline checks and 8,538 value comparisons against the pool export. The public subset passed the same 115 checks and 74 comparisons for its selected constants. These are separate runs of the same tests. They cover catalog parsing (8,989 station rows and 6,176 train rows), caching, mapping defaults, text formatting, local validation and browser preference behavior.
 
-- JADX returned exit code 1 and reported 13 errors; 3,589 Java output files exist.
-- An additional broad marker scan flagged 294 output files containing `JADX ERROR` or `Method not decompiled`. This is a file-level heuristic, not a count of failed app methods.
-- No claim of 100% code recovery, original source equivalence, successful rebuild or runtime feature parity.
-- No app execution, network endpoint testing, license changes or booking operations performed.
+The original ARM64 routines were not executed. Several indirect calls are inferred, especially the date parser's filter, extra train ordering and duplicate handling, and asynchronous preferences. The tests check the reconstruction against explicit expectations. The machine-code comparison checks preservation. Neither establishes full runtime parity.
 
-## Next recovery phases
+JADX's 13 reported errors remain open. The 294 marked Java files contain 8 occurrences of its error marker and 513 occurrences of its undecompiled-method marker. The complete Smali layer preserves the underlying instructions for further work.
 
-1. Freeze evidence and retain the original version and inventory; audit DEX decompiler errors against original bytecode.
-2. Select an AOT analysis tool compatible with Dart 3.14.3 ARM64; map surviving functions, calls, packages, and snapshot objects. Record coverage and unresolved functions with evidence.
-3. Reconstruct app-owned Dart logic and Android integration without silently replacing or omitting features; preserve original assets and native dependencies.
-4. Reconstruct the Gradle/Flutter project, dependencies and build configuration; distinguish original evidence from reconstructed code.
-5. Build and test offline, compare against the original APK in authorized test conditions and document every mismatch.
-6. Only after functional parity assessment, review possible improvements or feature removal with the owner.
+## Remaining work
 
-## Preservation notes
+1. Recover more method boundaries, resolve indirect calls and use original debug symbols or obfuscation maps if available. Keep unresolved names as recovered IDs.
+2. Compare remaining script fragments with their construction sites. Preserve gaps where runtime values are missing.
+3. Recover Flutter widgets, state transitions, platform channels and dependencies. Restore project configuration and build from reconstructed source.
+4. Compare offline behavior with the untouched app before claiming equivalence. Obtain separate owner approval for any feature change.
 
-The repository is public at the owner's request. Only this status report is published at this stage; original release and main branch remain unchanged. Recovered raw code/assets must be reviewed for sensitive embedded material before any public source publication. Full extraction and decompilation outputs are separate working evidence. No original functionality was removed or modified.
+The public branch contains the reviewed subset. The private checkpoint retains full dumps and the untouched input. The original P0 report is retained in [P0_BASELINE.md](P0_BASELINE.md).

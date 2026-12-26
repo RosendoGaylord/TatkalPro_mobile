@@ -1,0 +1,38 @@
+{
+ "C": {
+  "count1": 4249,
+  "count2": 4249,
+  "multiset_match": true,
+  "identical_order": true
+ },
+ "T": {
+  "count1": 18767,
+  "count2": 18767,
+  "multiset_match": true,
+  "identical_order": true
+ },
+ "P": {
+  "count1": 22170,
+  "count2": 22170,
+  "multiset_match": true,
+  "identical_order": true
+ },
+ "F": {
+  "count1": 4328,
+  "count2": 4328,
+  "multiset_match": true,
+  "identical_order": true
+ },
+ "D": {
+  "count1": 850,
+  "count2": 850,
+  "multiset_match": true,
+  "identical_order": true
+ },
+ "S": {
+  "count1": 13349,
+  "count2": 13349,
+  "multiset_match": true,
+  "identical_order": true
+ }
+}
