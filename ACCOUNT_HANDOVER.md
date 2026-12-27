@@ -22,7 +22,8 @@
 | `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | `backup/environment-p10` | `0b2a4cbe460a8407831c97bbf1468cdbae16c7a6` | Reproducible environment setup scripts & Maven mirror init script |
 | `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | `backup/p11-batch6` | `f115e2530d9a1c5199f7f2eba7bd37cc8f0fa95b` | Preserved cumulative P11 Batch 6 archive (`157,997,978` B) |
 | `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | `backup/p11-1` | `6aac4f8d697b4b6c164e0223eabccb49c54abc04` | Preserved cumulative P11.1 persistence audit archive (`159,652,569` B) |
-| `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | **`backup/p12-batch1`** | **`8fa7fad1061d555c8706fd70c75a139f7f366936`** | **LATEST** cumulative P12 Batch 1 archive (`161,409,306` B, SHA-256 `687b4450f7a9359bfe3d5da0aa7a6a6822e1fedf08d5f113f5c66d02a678478c`, `16,340` manifest entries, independently cloned & verified) |
+| `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | `backup/p12-batch1` | `8fa7fad1061d555c8706fd70c75a139f7f366936` | Preserved cumulative P12 Batch 1 archive (`161,409,306` B) |
+| `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | **`backup/p12-batch2`** | **`1091b45d723bd44644348db0f41ec1ef5c5118ff`** | **LATEST** cumulative P12 Batch 2 archive (`163,266,178` B, SHA-256 `72cc238bcb67f2c070b92319b5ca9eef3a0b4a42ca4f2f65948d980d7a72f650`, `16,429` manifest entries, independently cloned & verified) |
 
 ---
 

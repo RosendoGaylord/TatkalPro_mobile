@@ -11,6 +11,7 @@
 import 'package:flutter/material.dart';
 
 import 'data/catalog_loader.dart';
+import 'history/local_history_tile.dart';
 import 'platform/native_adapters.dart';
 import 'screens/cancel_pnr_screen.dart';
 import 'screens/help_guide_screen.dart';
@@ -189,6 +190,7 @@ class _TatkalProRecoveryAppState extends State<TatkalProRecoveryApp> {
         body: ListView(
           padding: const EdgeInsets.all(12.0),
           children: <Widget>[
+            const LocalHistoryTile(),
             const ListTile(
               title: Text('Offline recovery mode'),
               subtitle: Text(
