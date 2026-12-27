@@ -1,6 +1,6 @@
 channel_or_class	dex_ref	smali_lines	recovered_subset	remaining_unrecovered	status
-tatkalpro/device	dm0.l (selector 0)	1503	imageAction (share/save), keepScreenOn flag 128 (P5), launchIntent (upi/BROWSABLE/Pay with/fallback/PaymentKeepAlive) (P7)	Differential JVM trace vs dm0.class bytecode pending	Reconstructed (APK compile OK + 100 synthetic trace lines)
-tatkalpro/native_tap	dm0.l (selector 1)	1503	paymentDone + tap(x,y) MotionEvent dispatch (P7 DeviceChannelHandlers.java)	Differential JVM trace vs dm0.class bytecode pending	Reconstructed (APK compile OK + 100 synthetic trace lines)
+tatkalpro/device	dm0.l (selector h=1)	1503	imageAction (share/save), keepScreenOn flag 128 (P5), launchIntent (upi/BROWSABLE/Pay with/fallback/PaymentKeepAlive) (P7)	None in launchIntent (differential vs dm0.class verified)	Verified (100 diff lines, 0 diff, selector h=1)
+tatkalpro/native_tap	dm0.l (selector h=1)	1503	paymentDone + tap(x,y) MotionEvent dispatch (P7 DeviceChannelHandlers.java)	None in tap/paymentDone (differential vs dm0.class verified)	Verified (100 diff lines, 0 diff, selector h=1)
 tatkalpro/rail	yv0.l (selector 5)	1176	pnr & ntes executor dispatch (ChannelHandlers.rail)	p11 worker implementation internals & network transport	Partial
 tatkalpro/railhelper	nv0.l (selector 27)	5501	None (inventory only)	start, stop, status, share, save, open, openSettings, openAppInfo, mask, record, paytmStart/Stop/State/Share/Installed	Unrecovered
 tatkalpro/gecko	nq.l (0x1b/0x1c/0x1d)	1205	All 8 methods + extension ready/failed consumers	None in nq.l geckoview/gecko switch	Verified (322 diff trace lines)

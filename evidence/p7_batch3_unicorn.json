@@ -1,0 +1,101 @@
+[
+  {
+    "region": "R14712",
+    "case": "noop_returns_null",
+    "pass": true,
+    "sha256": "9c704a0804e0f7a84160857b442c3d1aedc71cb2cbd76a52b7ba9c42d9d29763"
+  },
+  {
+    "region": "R1247",
+    "case": "stores_and_returns_session",
+    "pass": true,
+    "sha256": "b47353732d11cc740158b729df5ceb84acfab5f6df5fbfaac47f69a8dd31c7be"
+  },
+  {
+    "region": "R8850",
+    "case": "unparseable_or_null",
+    "pass": true,
+    "decision": "navigate",
+    "sha256": "937a4fa12fdfb0003cf208e1e206c4835a9d1d87956572f0d5a2779ff08d465c"
+  },
+  {
+    "region": "R8850",
+    "case": "empty_scheme",
+    "pass": true,
+    "decision": "navigate",
+    "sha256": "937a4fa12fdfb0003cf208e1e206c4835a9d1d87956572f0d5a2779ff08d465c"
+  },
+  {
+    "region": "R8850",
+    "case": "http_scheme",
+    "pass": true,
+    "decision": "navigate",
+    "sha256": "937a4fa12fdfb0003cf208e1e206c4835a9d1d87956572f0d5a2779ff08d465c"
+  },
+  {
+    "region": "R8850",
+    "case": "https_scheme",
+    "pass": true,
+    "decision": "navigate",
+    "sha256": "937a4fa12fdfb0003cf208e1e206c4835a9d1d87956572f0d5a2779ff08d465c"
+  },
+  {
+    "region": "R8850",
+    "case": "HTTP_upper",
+    "pass": true,
+    "decision": "navigate",
+    "sha256": "937a4fa12fdfb0003cf208e1e206c4835a9d1d87956572f0d5a2779ff08d465c"
+  },
+  {
+    "region": "R8850",
+    "case": "upi_scheme",
+    "pass": true,
+    "decision": "prevent",
+    "sha256": "937a4fa12fdfb0003cf208e1e206c4835a9d1d87956572f0d5a2779ff08d465c"
+  },
+  {
+    "region": "R8850",
+    "case": "intent_scheme",
+    "pass": true,
+    "decision": "prevent",
+    "sha256": "937a4fa12fdfb0003cf208e1e206c4835a9d1d87956572f0d5a2779ff08d465c"
+  },
+  {
+    "region": "R8850",
+    "case": "file_scheme",
+    "pass": true,
+    "decision": "prevent",
+    "sha256": "937a4fa12fdfb0003cf208e1e206c4835a9d1d87956572f0d5a2779ff08d465c"
+  },
+  {
+    "region": "R8851",
+    "case": "drop_non_matching",
+    "pass": true,
+    "events": [
+      "contains"
+    ],
+    "sha256": "95da450ffa7e13aad8cdec0cc9bcbb9c8cf46818f4784b3cb02317ba5684a7e9"
+  },
+  {
+    "region": "R8851",
+    "case": "log_matching_tatkalpro",
+    "pass": true,
+    "events": [
+      "contains",
+      "alloc_arr",
+      "interpolate",
+      "log"
+    ],
+    "sha256": "95da450ffa7e13aad8cdec0cc9bcbb9c8cf46818f4784b3cb02317ba5684a7e9"
+  },
+  {
+    "region": "R8854",
+    "case": "pop_then_fill_save",
+    "pass": true,
+    "calls": [
+      "R6759_pop",
+      "R8855_fill_save"
+    ],
+    "sha256": "5453f7a54e95435c6f87dad9bdef55dae1101e78c4be7d24344b6a4d09bf662d"
+  }
+]

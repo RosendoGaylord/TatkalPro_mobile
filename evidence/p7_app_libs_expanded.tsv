@@ -1,0 +1,24 @@
+short_lib	class_count	classification	evidence	referenced_by	sample_strings
+dUg	3	confirmed_app_core	Anchor-verified in P6/P7	core_set	https://wa.me/[redacted] | https://tatkalpro-android.netlify.app/#howto | manual | auto | Booking through RailOne is coming soon. Use IRCTC Old or New | IRCTC | NEW | OLD
+hUg	3	confirmed_app_core	Anchor-verified in P6/P7	core_set	share | save | fail | PAGE:  | irctc.co.in | irctcipay | UPI | 🔳 Getting the payment QR...
+bUg	3	confirmed_app_core	Anchor-verified in P6/P7	core_set	Cancel PNR  | IRCTC says:  | Refund shown: ₹ | Cancelling cannot be undone. | Which passengers to cancel? (PNR  | All  |  passengers | Only: 
+ZGg	9	confirmed_app_core	Anchor-verified in P6/P7	core_set	"NEW | PHONEPE | RAZORPAY | (function(){   if (window.__tatkalproPnrActive) {     consol | (function(){   if (window.__tatkalproPnrActive) {     consol | (function(){   function pingStatus(msg) {     console.log('T | (function(){   // Priority 1: Close ""Last Transaction Detail | The payment has started. If you stop now, check IRCTC → My T"
+xUg	4	confirmed_app_core	Anchor-verified in P6/P7	core_set	"required | Exception:  | Allow ""Install unknown apps"" for TatkalPro in the screen tha"
+qUg	5	confirmed_app_core	Anchor-verified in P6/P7	core_set	retry | check | Checking  |  on  |  of  | IRCTC is busy — continuing in 10 s… | IRCTC busy, waiting | () => {   const vis = e => !!(e && e.getClientRects().length
+kIg	3	confirmed_app_core	Anchor-verified in P6/P7	core_set	CNF | PNR is 10 digits — it is on the top left of the ticket.
+fUg	3	confirmed_app_core	Anchor-verified in P6/P7	core_set	http | https | TatkalPro | SEATS PAGE:  | Class | Quota | Seats | GENERAL
+TTg	8	confirmed_app_core	Anchor-verified in P6/P7	core_set	sid | navRequest | pageStarted | url | pageFinished | channel | msg | console
+cRg	5	shared_or_flutter_unclassified	12 refs from ZGg,bUg,dUg,fUg	ZGg,bUg,dUg,fUg	
+TNg	4	shared_or_flutter_unclassified	5 refs from ZGg,dUg	ZGg,dUg	
+JMg	6	shared_or_flutter_unclassified	5 refs from ZGg,bUg,fUg	ZGg,bUg,fUg	
+zMg	12	shared_or_flutter_unclassified	5 refs from ZGg,bUg,fUg	ZGg,bUg,fUg	
+RHg	3	shared_or_flutter_unclassified	4 refs from dUg,kIg	dUg,kIg	
+WNg	3	shared_or_flutter_unclassified	4 refs from ZGg,dUg	ZGg,dUg	
+DNg	4	shared_or_flutter_unclassified	4 refs from ZGg,bUg,fUg	ZGg,bUg,fUg	
+TPg	4	shared_or_flutter_unclassified	3 refs from ZGg,dUg,kIg	ZGg,dUg,kIg	
+JHg	10	shared_or_flutter_unclassified	3 refs from dUg	dUg	
+wOg	2	shared_or_flutter_unclassified	3 refs from dUg	dUg	
+hRg	12	shared_or_flutter_unclassified	3 refs from ZGg	ZGg	
+yJg	12	shared_or_flutter_unclassified	3 refs from ZGg	ZGg	
+bHg	3	candidate_app_lib	1 refs from ZGg; app_strs=EWALLET_CC; Add Passenger; Edit Passenger; Berth	ZGg	EWALLET_CC | Add Passenger | Edit Passenger | Berth | Update Passenger
+jIg	6	candidate_app_lib	1 refs from kIg; app_strs=Enter a 5-digit train number; Train number or name	kIg	Enter a 5-digit train number | Train number or name

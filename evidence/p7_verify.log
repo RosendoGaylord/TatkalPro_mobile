@@ -1,31 +1,23 @@
-=== P7 Batch 1 & 2 Full Public Dart Regression ===
-2026-12-27T13:51:33Z
+=== P7 Batch 3-5 Full Public Dart Regression ===
+2026-12-27T14:03:26Z
 Dart SDK version: 3.14.3 (stable) (Tue Dec 8 00:01:08 2026 -0800) on "linux_x64"
---- gecko_bridge.dart vs 74be599 ---
 PASS gecko_bridge.dart byte-identical to 74be599
---- dart-3.14.3 analyze lib test ---
 Analyzing lib, test...
 No issues found!
---- test/verify.dart ---
 Pool values compared: 74
 Offline checks: 115 passed. Total: 189.
---- test/models.dart ---
 ARM64 comparisons passed: 434
 Additional local checks passed: 83
---- test/p3.dart ---
 P3 ARM64 comparisons passed: 486
 P3 additional local checks passed: 50
---- test/p5.dart ---
 PASS 378 message and result pairs
---- test/p6.dart ---
 PASS 31 P6 Dart GeckoBridge checks
---- test/p6_batch2.dart ---
 PASS 522 integrated P6 Batch 2 scenarios (429 Gecko, 93 fallback), 1974 steps (516 incoming), 1158 outgoing calls, 42 view descriptors, dispose-guard + raw-transport + R6259 checks OK
---- test/p6_batch3.dart ---
 PASS 17 P6 Batch 3 enum & R17470 async checks
---- test/p7_batch1.dart (VM) ---
 PASS 22 P7 Batch 1 SeatsScreenController checks
---- test/p7_batch1.dart (compiled exe) ---
-Generated: /tmp/p7_batch1.m0BnHr
+Generated: /tmp/p7_batch1.K6BvAR
 PASS 22 P7 Batch 1 SeatsScreenController checks
+PASS 40 P7 Batch 3 Live Seats widget checks
+Generated: /tmp/p7_batch3.qgPXC3
+PASS 40 P7 Batch 3 Live Seats widget checks
 === ALL DART REGRESSIONS PASSED ===

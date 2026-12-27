@@ -16,10 +16,12 @@ app_component	NavigationDecision & ViewHitTestBehavior enums (TTg/yIg)	P6-B3	ver
 app_component	GeckoView surface closure R11227 (uJ@xLg / R3714)	P6-B3	static_only	84B closure allocating cid 1678 with named args NEb/OEb
 app_component	GeckoView Android lifecycle (13 DEX classes)	P6-B1	verified_jvm	4 Java files; 322 diff trace lines + 206 supplement JVM traces
 app_component	GeckoView PromptDelegate (8 DEX classes)	P6-B3	verified_jvm	GeckoPromptDelegate.java; 99 diff trace lines
-app_component	Live Seats browser controller (fUg: R8789/R8850/R8851/R14712/R1247)	P7-B1/B2	verified_offline	source/lib/seats_screen_state.dart; 22 checks VM+exe; libapp.so SHA-256 verified + Unicorn R14712; R8852 widget builder static-only
-app_component	Device & native_tap handlers (dm0.l: launchIntent/tap/paymentDone)	P7-B1	reconstructed_synthetic	source/android/.../DeviceChannelHandlers.java; compiles vs APK projection; 100 synthetic behavioral trace lines (not yet differential vs dm0.class)
-app_component	9 confirmed app-owned short libs (ZGg,dUg,qUg,bUg,fUg,xUg,kIg,hUg,TTg)	P7-B2	classified	See evidence/p7_app_libs.tsv (41 classes) and p7_screen_functions.tsv (161 pool_functions entries)
-app_component	UI screens, routes, login/booking/wallet widgets	P7	partial	fUg controller subset recovered; R8852 header literals indexed; remaining screens (_hya@dUg, _aya@bUg, _yya@hUg, ZGg, xUg, kIg) pending
+app_component	Live Seats browser controller (fUg: R8789/R8850/R8851/R14712/R1247)	P7-B1/B3	verified_differential	source/lib/seats_screen_state.dart; 22 Dart checks VM+exe; 12 bounded Unicorn ARM64 cases PASS (R14712, R1247, R8850x8, R8851x2)
+app_component	Live Seats widget spec & normalizer (fUg: R8852/R8853/R8854/R8855/R8745)	P7-B3	verified_partial	source/lib/seats_widgets.dart; 40 Dart checks VM+exe; R8854 Unicorn PASS; color ARGBs kept as PP[id] refs
+app_component	Device & native_tap handlers (dm0.l selector h=1: launchIntent/tap/paymentDone)	P7-B5	verified_differential	source/android/.../DeviceChannelHandlers.java; 100 diff JVM trace lines vs real dm0.class bytecode (0 diff); launch_null stub fixed
+app_component	9 core app-owned short libs (dUg,hUg,bUg,ZGg,xUg,qUg,kIg,fUg,TTg)	P7-B4	classified	41 classes, 271 distinct pool_function regions (161 prior screen_functions -> 133 distinct regions); see p7_core_libs_summary.tsv & p7_core_regions_dedup.tsv
+app_component	Expanded app-neighbor inventory (incl. candidates bHg & jIg)	P7-B4	classified	23 libs / 127 classes in p7_app_libs_expanded.tsv (bHg: passenger/card editor, jIg: train number search)
+app_component	UI screens, routes, login/booking/wallet widgets	P7	partial	9 core libs semantically identified; fUg controller + summary tile/sheet recovered; remaining screens pending source reconstruction
 app_component	State management & navigation controller	P7	unrecovered	Requires tracing remaining obfuscated_short_lib clusters
 app_component	Local secure storage & persistence backend	P7	unrecovered	Simulated in memory only in P3
 app_component	Bundled WebExtension (assets/tpext/*.js)	P0/P1	extracted_only	4 files extracted byte-for-byte; integration unverified
