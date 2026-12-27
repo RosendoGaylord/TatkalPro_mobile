@@ -1,34 +1,40 @@
-# Replaying TatkalPro Mobile P3
+# P4 verification guide
 
-Use Dart 3.14.3 and Python 3 from the recovery branch root. Only the P1 catalog tests need the [original APK](https://github.com/RosendoGaylord/TatkalPro_mobile/releases/tag/v1.0.25). Asset preparation verifies the APK digest and writes the two catalog fixtures.
+Keep the P3 backup and P4 Android supplement private. Extract them into a common fresh directory. The supplement contains the scripts under p4/scripts, the reviewed source under p4/source and the translated reference under p4/android. The public recovery branch contains reviewed source and evidence. The raw APK and generated class files stay in the private archives.
 
-```sh
-python3 prepare_assets.py /path/to/TatkalPro_1.0.25.apk
-cd source
-dart analyze lib test
-dart test/verify.dart
-dart test/models.dart
-dart test/p3.dart
-dart compile exe test/p3.dart -o /tmp/tatkal-p3
-/tmp/tatkal-p3
+## Reproduce the comparison
+
+Use Linux with JDK 21, Bash, Python 3, unzip and GNU coreutils. Make a tools/jvm4 directory in the extraction root. Supply these Maven Central jars with their original filenames.
+
+| Group | Artifacts | Version |
+|---|---|---|
+| org.ow2.asm | asm, asm-tree, asm-commons | 9.8 |
+| org.robolectric | android-all | 10-robolectric-5803371 |
+| de.femtopedia.dex2jar | dex-reader-api, dex-reader, dex-ir, dex-translator, d2j-base-cmd, d2j-external | 2.4.28, optional for retranslation |
+| org.ow2.asm | asm-analysis, asm-util | 9.8, optional for retranslation |
+
+Verify the archives before running tests. Only run the checks on the reviewed v1.0.25 inputs. The test harness is not a sandbox for arbitrary jars.
+
+```bash
+sha256sum -c P3_SHA256SUMS
+sha256sum -c P4_SHA256SUMS
+bash p4/scripts/test.sh
 ```
 
-Keep the working directory at source for fixture paths. The compiled test step uses the host Dart compiler. Android installation and network access are unnecessary.
+The script prints a temporary build directory containing both trace logs. The projection makes unnamed-package dependencies visible to javac as defpackage. It exposes the synthetic b60(boolean) and i3(Object,int) constructors to javac. The review build uses the Android 10 API jar as a compile-time dependency. Neither the projection nor Android classes are used to execute the comparisons. The isolated test copies recompute JVM stack maps and retain JVM verification.
 
-| Suite | Public | Full archive |
-|---|---|---|
-| Analyzer | Clean | Clean |
-| P1 pool comparisons | 74 | 8,538 |
-| P1 offline tests | 115 | 115 |
-| P2 ARM64 comparisons and other checks | 434 + 83 | 434 + 83 |
-| P3 ARM64 comparisons and other checks | 486 + 50 | 486 + 50 |
+To repeat the declaration audit, run `python3 p4/scripts/compare.py` in a working copy. To regenerate the intermediate jar, use `bash p4/scripts/recreate.sh` in a separate copy with no previous p4/android output. The original classes.dex SHA-256 is `d12716adbc86d40bc10e8f6bb5dc3207943fd7828c61142e1bffd7dd2876b035`. The scripts check the digest for the isolated text fixture. Archive metadata can differ across runs.
 
-[Public log](evidence/p3_public.log) · [Archive log](evidence/p3_full.log) · [Probe counts](evidence/probes.json) · [P2 methodology](P2_TESTING.md)
+## How to interpret the tests
 
-## What is tested
+| Fixture | Checks | Scope |
+|---|---:|---|
+| CompareText | 750 + 80 | Redaction and matching against the translated static methods, with synthetic input, five selected package states and different token lists. Five more assertions check defaults and fixed examples. |
+| Trace | 8 | View traversal including nested, missing, null and multiple matches. |
+| Trace | 7 | File and chooser events, including write, close, combined write and close, open, URI and launch failures. |
+| Trace | 104 | Simulated API values 26, 28, 29 and 36. Covers channel state, launch intent availability, foreground failure, timer failure and service destruction. |
+| SessionTrace | 12 | Two priority states with six fake session arrangements each. |
 
-The public suite reads [synthetic fixtures](source/test/fixtures/p3.json). In the full archive the P3 probe regenerates the fixtures from the original APK. Each case contains the entry region, input and observed output. Nested calls can reach multiple regions per case. The emulator checks APK and range hashes before running, permits only mapped code and handles selected Dart calls in Python. It does not start Android.
+The reference is JVM bytecode translated from DEX, so a translation fault could affect the results. Both sides use the same test doubles for the Android framework and helper calls. The API values exercise branches on a JVM. They are not device runs. The trace checks the scheduled delay and callback arguments without waiting or running the scheduler. In i3.smali, the packed switch covers 0 through 28. Selector 29 reaches the default stopSelf call. The session callback is tested separately.
 
-The settings replay uses a private map copy. For migration tests the harness records key names, operations, decoded settings and final synthetic values. No real secure store is accessed. In-memory deletion represents a branch in the original app. The caller's input map stays unchanged.
-
-String and collection helpers, JSON, regular expressions, type checks for valid inputs, date helpers, allocation and storage operations are modeled. Passenger mapping closures are tested separately from the outer settings object. Date rollover, malformed data, device error paths and scheduling still need on-device comparison. The test executable is an offline check of the recovered subset.
+The full source for the accessibility service, Flutter engine and plugins has not been verified. A runnable APK, dependency lockfile, original signing key and live end-to-end tests are outside these results.

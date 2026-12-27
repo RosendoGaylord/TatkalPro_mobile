@@ -1,0 +1,25 @@
+{
+  "dex": {
+    "classes": 4381,
+    "methods": 22688
+  },
+  "jvm": {
+    "classes": 4381,
+    "methods": 22696
+  },
+  "shared": {
+    "classes": 4381,
+    "methods": 22677
+  },
+  "dex_only": {
+    "classes": 0,
+    "methods": 11
+  },
+  "jvm_only": {
+    "classes": 0,
+    "methods": 19
+  },
+  "kotlin_Result_renamed": 11,
+  "translator_helpers": 8,
+  "direct_package_signatures_matched": 22
+}

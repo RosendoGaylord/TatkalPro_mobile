@@ -1,0 +1,4 @@
+PASS Java review compilation
+PASS redact=750 matches=80 fixed assertions=5
+PASS 119 identical simulated traces (8 view, 7 share, 104 service)
+PASS 12 identical simulated session traces

@@ -1,0 +1,23 @@
+class	signature	translated	review
+MainActivity	<init>()V	True	Java compile
+MainActivity	m(Landroid/view/View;)Lorg/mozilla/geckoview/GeckoView;	True	Java compile
+MainActivity	n(Ljava/lang/String;[B)Ljava/lang/String;	True	Java compile
+PaymentKeepAlive	<init>()V	True	Java compile
+PaymentKeepAlive	onBind(Landroid/content/Intent;)Landroid/os/IBinder;	True	Java compile
+PaymentKeepAlive	onDestroy()V	True	Java compile
+PaymentKeepAlive	onStartCommand(Landroid/content/Intent;II)I	True	Java compile
+RailHelperService	<clinit>()V	True	Smali reference
+RailHelperService	<init>()V	True	Smali reference
+RailHelperService	a()Z	True	Smali reference
+RailHelperService	b(Ljava/lang/String;)Ljava/lang/String;	True	isolated differential test
+RailHelperService	c()V	True	Smali reference
+RailHelperService	d(Ljava/lang/CharSequence;)Z	True	isolated differential test
+RailHelperService	e(Landroid/content/Context;)Z	True	Smali reference
+RailHelperService	f(Landroid/content/Context;)Ljava/lang/String;	True	Smali reference
+RailHelperService	g(Landroid/content/Context;)Ljava/lang/String;	True	Smali reference
+RailHelperService	h()V	True	Smali reference
+RailHelperService	i(Landroid/view/accessibility/AccessibilityNodeInfo;ILorg/json/JSONArray;Ljava/lang/StringBuilder;)V	True	Smali reference
+RailHelperService	onAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V	True	Smali reference
+RailHelperService	onInterrupt()V	True	Smali reference
+RailHelperService	onServiceConnected()V	True	Smali reference
+RailHelperService	onUnbind(Landroid/content/Intent;)Z	True	Smali reference
