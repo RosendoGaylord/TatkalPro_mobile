@@ -16,6 +16,7 @@
 | P11 Flutter analysis (`flutter_app/`) | `flutter analyze --no-fatal-infos` | **PASS** (`0` errors, `0` warnings) | `17` `deprecated_member_use` `info` notices (`material.dart` deprecated in Flutter `3.50`) |
 | P11 Flutter tests | `flutter test -r expanded` | **PASS — `21/21`** | 11 P10 baseline + 10 P11 unit/widget/integration tests |
 | **P11 multi-ABI debug APK (with plugins + staged assets)** | `./gradlew --init-script env_backup/maven-mirror.init.gradle.kts --no-daemon assembleDebug` | **BUILD SUCCESSFUL (`2m 22s`)** | `238` actionable tasks (`216` executed, `22` up-to-date); `arm64-v8a`, `armeabi-v7a`, `x86_64`. Size: **`187,389,777` B**, SHA-256 **`e3ecce803c2d4c66d68085b7321061fc01b5e1e9db2440319f51e350abcf5514`**. Bundled `stations.txt` (`8,989`) & `trains.txt` (`6,176`) verified inside APK. **Not published publicly.** |
+| **P11.1 persistence audit regression** | `flutter analyze --no-fatal-infos` + `flutter test -r expanded` + `assembleDebug` | **PASS — `30/30` · `BUILD SUCCESSFUL (30s)`** | `0` errors / `0` warnings (`17` `deprecated_member_use` `info`). `238` tasks (`23` executed, `215` up-to-date). Size: **`187,389,777` B**, SHA-256 **`099d16c2b9bf87043ca94ab87fb5ec243525e9042b8599bafad115052088d795`**. Bundled `8,989`/`6,176` catalogs verified. **Not published publicly.** |
 
 ---
 

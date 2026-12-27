@@ -2,10 +2,17 @@
 // migration, `extra_trains`, R7019/R7022/R7023/R7026/R14918/R17496) to the
 // executable Flutter recovery app using ChangeNotifier.
 //
-// `InMemorySecureStore` and `InMemoryPreferencesStore` are preserved strictly
-// for automated offline tests. At runtime, `main()` supplies real Android
-// adapters (`FlutterSecureStorageAdapter` + `SharedPreferencesAdapter`).
-// `tp_license_v1` is preserved completely untouched (no bypass).
+// P11.1 hardening (compatibility layer in `settings_patch.dart`, separate from
+// the original recovered codec `source/lib/settings.dart`):
+// - `md` stores booking mode (`manual`/`auto`); unresolved `mo` is preserved untouched.
+// - `wv` stores site (`OLD`/`NEW`); `ui` stores UPI ID only (never site).
+// - Targeted setters patch ONLY edited keys so unknown top-level keys, untouched
+//   provider (`pm`), untouched quota (`q`), leading zeros (`tr`), and extra fields
+//   on passenger rows survive unrelated edits.
+// - Legacy `cfg` is migrated ONLY when valid JSON map AND read-back verified
+//   after writing `cfg_secure`. Corrupt/unreadable stores set `writesBlocked = true`
+//   and refuse destructive overwrites.
+// - `tp_license_v1` is preserved completely untouched (no bypass).
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 
@@ -13,6 +20,7 @@ import '../data/catalog_loader.dart';
 import '../domain/recovered_models.dart';
 import '../platform/native_adapters.dart';
 import '../screens/passenger_form_screen.dart';
+import 'settings_patch.dart';
 
 abstract interface class SecureKeyValueStore {
   String? read(String key, {Map<String, String>? options});
@@ -111,20 +119,21 @@ class AppStateController extends ChangeNotifier {
   final AsyncPreferencesStore? preferencesStore;
 
   bool initialized = false;
+  bool writesBlocked = false;
   String? lastPersistenceError;
   Future<void> _pendingWrite = Future<void>.value();
 
   bool hasIrctcAccount = false;
   bool hasPaymentMethod = false;
-  String bookingMode = 'manual'; // R8555 / R8557 ('md')
-  String bookingSite = 'IRCTC NEW'; // R8561 / R8563 ('wv')
+  String bookingMode = 'manual'; // R8770 key 'md' ('manual' | 'auto')
+  String bookingSite = 'IRCTC NEW'; // derived from 'wv' ('OLD' | 'NEW')
   String fromStation = ''; // key 'f'
   String toStation = ''; // key 't'
   String journeyDate = ''; // key 'dd'
   String trainNumber = ''; // key 'tr'
   String travelClass = '3A'; // key 'cl'
-  String quota = 'TQ'; // key 'q'
-  String paymentProvider = 'PHONEPE'; // key 'pm' (normalized via R08771)
+  String quota = 'TATKAL'; // R8770 default 'TATKAL' (key 'q')
+  String paymentProvider = 'PHONEPE'; // normalized view of key 'pm' (R08771)
   String upiMode = 'APP'; // key 'um' ('APP' | 'QR' | 'ID')
   String upiId = ''; // key 'ui'
   int scheduleDelay = 10; // key 'sd' (clamped -60..59)
@@ -132,32 +141,63 @@ class AppStateController extends ChangeNotifier {
   final List<RecoveredPassenger> passengers = <RecoveredPassenger>[];
   final List<String> extraTrains = <String>[];
 
-  /// Loads `cfg_secure` (with legacy `cfg` migration) and `extra_trains` from
-  /// real async device storage adapters into the in-memory working copy.
+  /// Loads `cfg_secure` (with verified legacy `cfg` migration) and `extra_trains`
+  /// from async device storage adapters. Safe against read/write failures,
+  /// corrupt JSON, and repeated initialization.
   Future<void> initFromDevice() async {
+    writesBlocked = false;
+    lastPersistenceError = null;
     try {
       final sec = asyncSecureStore;
       if (sec != null) {
         final secureRaw = await sec.read(RecoveredStorageSchema.settingsKey);
         final legacyRaw =
             await sec.read(RecoveredStorageSchema.legacySettingsKey);
-        if (secureRaw == null && legacyRaw != null && legacyRaw.isNotEmpty) {
-          // R14918 / R07019 migration: cfg -> cfg_secure, remove legacy cfg
-          await sec.write(RecoveredStorageSchema.settingsKey, legacyRaw);
-          await sec.delete(RecoveredStorageSchema.legacySettingsKey);
-          store.write(
-            RecoveredStorageSchema.settingsKey,
-            legacyRaw,
-            options: RecoveredStorageSchema.androidOptions(),
-          );
-        } else if (secureRaw != null) {
-          store.write(
-            RecoveredStorageSchema.settingsKey,
-            secureRaw,
-            options: RecoveredStorageSchema.androidOptions(),
-          );
-          if (legacyRaw != null) {
-            await sec.delete(RecoveredStorageSchema.legacySettingsKey);
+
+        final hasSecure = secureRaw != null && secureRaw.isNotEmpty;
+        final hasLegacy = legacyRaw != null && legacyRaw.isNotEmpty;
+
+        if (hasSecure) {
+          final parsedSecure = _tryDecodeMap(secureRaw);
+          if (parsedSecure == null) {
+            // Corrupt cfg_secure: NEVER delete legacy cfg and block writes.
+            writesBlocked = true;
+            lastPersistenceError =
+                'Corrupt cfg_secure payload; legacy data preserved and writes blocked.';
+          } else {
+            store.write(
+              RecoveredStorageSchema.settingsKey,
+              secureRaw,
+              options: RecoveredStorageSchema.androidOptions(),
+            );
+            if (legacyRaw != null) {
+              // cfg_secure is already valid JSON map; safe to retire legacy cfg.
+              await sec.delete(RecoveredStorageSchema.legacySettingsKey);
+            }
+          }
+        } else if (hasLegacy) {
+          final parsedLegacy = _tryDecodeMap(legacyRaw);
+          if (parsedLegacy == null) {
+            // Invalid legacy JSON: do NOT migrate and do NOT delete legacy cfg.
+            writesBlocked = true;
+            lastPersistenceError =
+                'Invalid legacy cfg JSON; migration aborted and original preserved.';
+          } else {
+            await sec.write(RecoveredStorageSchema.settingsKey, legacyRaw);
+            final verify = await sec.read(RecoveredStorageSchema.settingsKey);
+            if (verify == legacyRaw) {
+              store.write(
+                RecoveredStorageSchema.settingsKey,
+                legacyRaw,
+                options: RecoveredStorageSchema.androidOptions(),
+              );
+              await sec.delete(RecoveredStorageSchema.legacySettingsKey);
+            } else {
+              // Read-back mismatch: keep legacy cfg intact and block writes.
+              writesBlocked = true;
+              lastPersistenceError =
+                  'Migration verification failed; legacy cfg preserved.';
+            }
           }
         }
       }
@@ -169,11 +209,13 @@ class AppStateController extends ChangeNotifier {
           ..clear()
           ..addAll(rows.take(CatalogLoader.maxExtraTrains));
       }
-      lastPersistenceError = null;
     } catch (e) {
+      writesBlocked = true;
       lastPersistenceError = '$e';
     }
-    restore();
+    if (!writesBlocked) {
+      restore();
+    }
     initialized = true;
     notifyListeners();
   }
@@ -183,8 +225,9 @@ class AppStateController extends ChangeNotifier {
 
   void _queueAsyncWrite(String payload) {
     final sec = asyncSecureStore;
-    if (sec == null) return;
+    if (sec == null || writesBlocked) return;
     _pendingWrite = _pendingWrite.then((_) async {
+      if (writesBlocked) return;
       try {
         await sec.write(RecoveredStorageSchema.settingsKey, payload);
         lastPersistenceError = null;
@@ -211,6 +254,34 @@ class AppStateController extends ChangeNotifier {
     });
   }
 
+  void _persistPatch(Map<String, Object?> updated) {
+    if (writesBlocked) return;
+    final encoded = jsonEncode(updated);
+    store.write(
+      RecoveredStorageSchema.settingsKey,
+      encoded,
+      options: RecoveredStorageSchema.androidOptions(),
+    );
+    _queueAsyncWrite(encoded);
+  }
+
+  Map<String, Object?>? _priorForPatch() {
+    if (writesBlocked) return null;
+    final raw = store.read(
+      RecoveredStorageSchema.settingsKey,
+      options: RecoveredStorageSchema.androidOptions(),
+    );
+    if (raw == null || raw.isEmpty) return <String, Object?>{};
+    final decoded = _tryDecodeMap(raw);
+    if (decoded == null) {
+      writesBlocked = true;
+      lastPersistenceError =
+          'Corrupt cfg_secure detected before write; overwrite aborted.';
+      return null;
+    }
+    return decoded;
+  }
+
   void toggleIrctcAccount() {
     hasIrctcAccount = !hasIrctcAccount;
     notifyListeners();
@@ -218,7 +289,15 @@ class AppStateController extends ChangeNotifier {
 
   void togglePaymentMethod() {
     hasPaymentMethod = !hasPaymentMethod;
-    save();
+    final prior = _priorForPatch();
+    if (prior != null) {
+      _persistPatch(
+        patchSettingsMap(
+          prior,
+          paymentProvider: hasPaymentMethod ? paymentProvider : '',
+        ),
+      );
+    }
     notifyListeners();
   }
 
@@ -227,47 +306,85 @@ class AppStateController extends ChangeNotifier {
     required String mode,
     String? id,
   }) {
-    paymentProvider = normalizeSavedProvider(provider);
-    upiMode = upiModes.contains(mode) ? mode : 'APP';
+    final normalizedProvider = normalizeSavedProvider(provider);
+    final validMode = upiModes.contains(mode) ? mode : 'APP';
+    paymentProvider = normalizedProvider;
+    upiMode = validMode;
     if (id != null) upiId = id.trim();
     hasPaymentMethod = true;
-    save();
+    final prior = _priorForPatch();
+    if (prior != null) {
+      _persistPatch(
+        patchSettingsMap(
+          prior,
+          paymentProvider: normalizedProvider,
+          upiMode: validMode,
+          upiId: id?.trim(),
+        ),
+      );
+    }
     notifyListeners();
   }
 
   void setBookingMode(String mode) {
-    bookingMode = mode == 'auto' ? 'auto' : 'manual';
-    save();
+    final normalized = mode == 'auto' ? 'auto' : 'manual';
+    bookingMode = normalized;
+    final prior = _priorForPatch();
+    if (prior != null) {
+      // ONLY writes 'md' — leaves unresolved 'mo' completely untouched.
+      _persistPatch(patchSettingsMap(prior, mode: normalized));
+    }
     notifyListeners();
   }
 
   void setBookingSite(String site) {
     bookingSite = site;
-    save();
+    final wv = site == 'IRCTC OLD' ? 'OLD' : 'NEW';
+    final prior = _priorForPatch();
+    if (prior != null) {
+      // ONLY writes 'wv' — leaves 'ui' (UPI ID) completely untouched.
+      _persistPatch(patchSettingsMap(prior, siteWv: wv));
+    }
     notifyListeners();
   }
 
   void setFromStation(String code) {
-    fromStation = normalizeStationCode(code);
-    save();
+    final normalized = normalizeStationCode(code);
+    fromStation = normalized;
+    final prior = _priorForPatch();
+    if (prior != null) {
+      _persistPatch(patchSettingsMap(prior, from: normalized));
+    }
     notifyListeners();
   }
 
   void setToStation(String code) {
-    toStation = normalizeStationCode(code);
-    save();
+    final normalized = normalizeStationCode(code);
+    toStation = normalized;
+    final prior = _priorForPatch();
+    if (prior != null) {
+      _persistPatch(patchSettingsMap(prior, to: normalized));
+    }
     notifyListeners();
   }
 
   void setJourneyDate(String isoDate) {
-    journeyDate = isoDate.trim();
-    save();
+    final trimmed = isoDate.trim();
+    journeyDate = trimmed;
+    final prior = _priorForPatch();
+    if (prior != null) {
+      _persistPatch(patchSettingsMap(prior, journeyDate: trimmed));
+    }
     notifyListeners();
   }
 
   void setScheduleDelay(int seconds) {
-    scheduleDelay = seconds.clamp(-60, 59);
-    save();
+    final clamped = seconds.clamp(-60, 59);
+    scheduleDelay = clamped;
+    final prior = _priorForPatch();
+    if (prior != null) {
+      _persistPatch(patchSettingsMap(prior, scheduleDelay: clamped));
+    }
     notifyListeners();
   }
 
@@ -277,13 +394,24 @@ class AppStateController extends ChangeNotifier {
     String? q,
     String? trainName,
   }) {
-    trainNumber = train.trim();
+    final trimmed = train.trim();
+    trainNumber = trimmed;
     if (travelCls != null) travelClass = travelCls;
     if (q != null) quota = q;
-    if (trainName != null && trainName.trim().isNotEmpty && trainNumber.isNotEmpty) {
-      saveExtraTrain(trainNumber, trainName.trim());
+    if (trainName != null && trainName.trim().isNotEmpty && trimmed.isNotEmpty) {
+      saveExtraTrain(trimmed, trainName.trim());
     }
-    save();
+    final prior = _priorForPatch();
+    if (prior != null) {
+      _persistPatch(
+        patchSettingsMap(
+          prior,
+          train: trimmed,
+          travelClass: travelCls,
+          quota: q,
+        ),
+      );
+    }
     notifyListeners();
   }
 
@@ -307,105 +435,150 @@ class AppStateController extends ChangeNotifier {
   bool addPassenger(RecoveredPassenger pax) {
     if (passengers.length >= PassengerFormOptions.maxPassengers) return false;
     passengers.add(pax);
-    save();
+    final prior = _priorForPatch();
+    if (prior != null) {
+      final rows = cloneRawPassengerRows(prior)..add(mergePassengerRow(pax));
+      _persistPatch(patchSettingsMap(prior, passengers: rows));
+    }
     notifyListeners();
     return true;
   }
 
+  /// Merges updated fields into the target passenger row, preserving any
+  /// unknown extra keys on that row and all untouched rows verbatim.
   void updatePassenger(int index, RecoveredPassenger pax) {
     if (index < 0 || index >= passengers.length) return;
     passengers[index] = pax;
-    save();
+    final prior = _priorForPatch();
+    if (prior != null) {
+      final rows = cloneRawPassengerRows(prior);
+      if (index < rows.length && rows[index] is Map) {
+        rows[index] = mergePassengerRow(
+          pax,
+          existingRow: rows[index] as Map<dynamic, dynamic>,
+        );
+      } else if (index < rows.length) {
+        rows[index] = mergePassengerRow(pax);
+      } else {
+        rows.add(mergePassengerRow(pax));
+      }
+      _persistPatch(patchSettingsMap(prior, passengers: rows));
+    }
     notifyListeners();
   }
 
   void removePassenger(int index) {
     if (index < 0 || index >= passengers.length) return;
     passengers.removeAt(index);
-    save();
+    final prior = _priorForPatch();
+    if (prior != null) {
+      final rows = cloneRawPassengerRows(prior);
+      if (index < rows.length) rows.removeAt(index);
+      _persistPatch(patchSettingsMap(prior, passengers: rows));
+    }
     notifyListeners();
   }
 
-  /// Persists the verified 23-field `cfg_secure` JSON map.
+  /// Compatibility full-save helper. Preserves unknown top-level keys, leaves
+  /// unresolved `mo` untouched, and merges passenger rows rather than dropping
+  /// unknown extra passenger fields. Respects `writesBlocked`.
   void save() {
-    final existing = _readMap();
-    existing['f'] = fromStation;
-    existing['t'] = toStation;
-    existing['dd'] = journeyDate;
-    existing['tr'] = trainNumber;
-    existing['cl'] = travelClass;
-    existing['q'] = quota;
-    existing['mo'] = bookingMode;
-    existing['md'] = bookingMode;
-    existing['pm'] = hasPaymentMethod ? paymentProvider : '';
-    existing['ui'] = upiId;
-    existing['wv'] = bookingSite == 'IRCTC OLD' ? 'OLD' : 'NEW';
-    existing['bv'] = 'IRCTC';
-    existing['wf'] = walletFlag;
-    existing['um'] = upiModes.contains(upiMode) ? upiMode : 'APP';
-    existing['sd'] = scheduleDelay.clamp(-60, 59);
-    existing['pax'] = passengers
-        .map(
-          (p) => <String, Object?>{
-            'name': p.fullName,
-            'age': p.age,
-            'gender': p.gender,
-            'berth': PassengerFormOptions.normalizeBerth(p.berth),
-            'catering': PassengerFormOptions.normalizeCatering(p.catering),
-          },
-        )
-        .toList();
-
-    final filtered = <String, Object?>{};
-    for (final k in RecoveredStorageSchema.settingsKeys) {
-      if (existing.containsKey(k)) filtered[k] = existing[k];
+    final prior = _priorForPatch();
+    if (prior == null) return;
+    final existingRows = cloneRawPassengerRows(prior);
+    final mergedRows = <Object?>[];
+    for (var i = 0; i < passengers.length; i++) {
+      final row = i < existingRows.length && existingRows[i] is Map
+          ? existingRows[i] as Map<dynamic, dynamic>
+          : null;
+      mergedRows.add(mergePassengerRow(passengers[i], existingRow: row));
     }
-    final encoded = jsonEncode(filtered);
-    store.write(
-      RecoveredStorageSchema.settingsKey,
-      encoded,
-      options: RecoveredStorageSchema.androidOptions(),
+    _persistPatch(
+      patchSettingsMap(
+        prior,
+        from: fromStation,
+        to: toStation,
+        journeyDate: journeyDate,
+        train: trainNumber,
+        travelClass: travelClass,
+        quota: quota,
+        mode: bookingMode,
+        siteWv: bookingSite == 'IRCTC OLD' ? 'OLD' : 'NEW',
+        paymentProvider: hasPaymentMethod ? paymentProvider : '',
+        upiMode: upiModes.contains(upiMode) ? upiMode : 'APP',
+        upiId: upiId,
+        walletFlag: walletFlag,
+        scheduleDelay: scheduleDelay.clamp(-60, 59),
+        passengers: mergedRows,
+      ),
     );
-    _queueAsyncWrite(encoded);
   }
 
-  /// Restores state from `cfg_secure` (including legacy `cfg` fallback).
+  /// Restores state from `cfg_secure` (never silently deletes corrupt/legacy data).
   void restore() {
-    var map = _readMap();
-    if (map.isEmpty) {
+    final raw = store.read(
+      RecoveredStorageSchema.settingsKey,
+      options: RecoveredStorageSchema.androidOptions(),
+    );
+    Map<String, Object?>? map;
+    if (raw != null && raw.isNotEmpty) {
+      map = _tryDecodeMap(raw);
+      if (map == null) {
+        writesBlocked = true;
+        lastPersistenceError =
+            'Corrupt cfg_secure payload; restore skipped and writes blocked.';
+        return;
+      }
+    } else {
       final legacy = store.read(
         RecoveredStorageSchema.legacySettingsKey,
         options: RecoveredStorageSchema.androidOptions(),
       );
       if (legacy != null && legacy.isNotEmpty) {
-        try {
-          final decoded = jsonDecode(legacy);
-          if (decoded is Map) {
-            map = Map<String, Object?>.from(decoded);
-            store.write(
-              RecoveredStorageSchema.settingsKey,
-              legacy,
-              options: RecoveredStorageSchema.androidOptions(),
-            );
-            store.delete(
-              RecoveredStorageSchema.legacySettingsKey,
-              options: RecoveredStorageSchema.androidOptions(),
-            );
-          }
-        } on FormatException {
+        map = _tryDecodeMap(legacy);
+        if (map == null) {
+          writesBlocked = true;
+          lastPersistenceError =
+              'Invalid legacy cfg JSON; restore skipped and original preserved.';
+          return;
+        }
+        store.write(
+          RecoveredStorageSchema.settingsKey,
+          legacy,
+          options: RecoveredStorageSchema.androidOptions(),
+        );
+        final verify = store.read(
+          RecoveredStorageSchema.settingsKey,
+          options: RecoveredStorageSchema.androidOptions(),
+        );
+        if (verify == legacy) {
+          store.delete(
+            RecoveredStorageSchema.legacySettingsKey,
+            options: RecoveredStorageSchema.androidOptions(),
+          );
+        } else {
+          writesBlocked = true;
+          lastPersistenceError =
+              'Sync legacy migration verification failed; legacy cfg preserved.';
           return;
         }
       }
     }
-    if (map.isEmpty) return;
+    if (map == null || map.isEmpty) return;
+
     fromStation = normalizeStationCode((map['f'] as String?) ?? '');
     toStation = normalizeStationCode((map['t'] as String?) ?? '');
     journeyDate = (map['dd'] as String?) ?? '';
     trainNumber = (map['tr'] as String?) ?? '';
     travelClass = (map['cl'] as String?) ?? '3A';
-    quota = (map['q'] as String?) ?? 'TQ';
-    final rawMode = (map['md'] as String?) ?? (map['mo'] as String?) ?? 'manual';
-    bookingMode = rawMode == 'auto' ? 'auto' : 'manual';
+    quota = (map['q'] as String?) ?? 'TATKAL';
+    // Exact R8770 rule: read booking mode from 'md' ONLY ('mo' stays opaque).
+    final rawMd = map['md'];
+    bookingMode = rawMd == 'manual'
+        ? 'manual'
+        : rawMd == 'auto'
+            ? 'auto'
+            : 'manual';
     final rawWv = (map['wv'] as String?) ?? 'NEW';
     bookingSite = (rawWv == 'OLD' || rawWv == 'IRCTC OLD')
         ? 'IRCTC OLD'
@@ -450,20 +623,16 @@ class AppStateController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Map<String, Object?> _readMap() {
-    final raw = store.read(
-      RecoveredStorageSchema.settingsKey,
-      options: RecoveredStorageSchema.androidOptions(),
-    );
-    if (raw == null || raw.isEmpty) return <String, Object?>{};
+  static Map<String, Object?>? _tryDecodeMap(String raw) {
     try {
       final decoded = jsonDecode(raw);
       if (decoded is Map<String, Object?>) return decoded;
-      return Map<String, Object?>.from(decoded as Map);
+      if (decoded is Map) return Map<String, Object?>.from(decoded);
+      return null;
     } on FormatException {
-      return <String, Object?>{};
+      return null;
     } on TypeError {
-      return <String, Object?>{};
+      return null;
     }
   }
 }
