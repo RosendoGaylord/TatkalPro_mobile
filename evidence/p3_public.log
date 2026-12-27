@@ -1,0 +1,11 @@
+Analyzing lib, test...
+No issues found!
+Pool values compared: 74
+Offline checks: 115 passed. Total: 189.
+ARM64 comparisons passed: 434
+Additional local checks passed: 83
+P3 ARM64 comparisons passed: 486
+P3 additional local checks passed: 50
+Generated: p3-test-executable
+P3 ARM64 comparisons passed: 486
+P3 additional local checks passed: 50

@@ -1,0 +1,15 @@
+486 cases 28 regions 3767 distinct instruction addresses
+Verified 19 additional routine ranges and 8 fragments, 18 routine ranges reached by emulation.
+81 total whole routine reconstructions. All 23 config offsets and 96 field bytes accounted for.
+Dart SDK version: 3.14.3 (stable) (Tue Dec 8 00:01:08 2026 -0800) on "linux_x64"
+Analyzing lib, test...
+No issues found!
+Pool values compared: 8538
+Offline checks: 115 passed. Total: 8653.
+ARM64 comparisons passed: 434
+Additional local checks passed: 83
+P3 ARM64 comparisons passed: 486
+P3 additional local checks passed: 50
+Generated: p3-test-executable
+P3 ARM64 comparisons passed: 486
+P3 additional local checks passed: 50
