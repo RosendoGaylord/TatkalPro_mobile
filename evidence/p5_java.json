@@ -1,0 +1,16 @@
+{
+  "cfr_java": 3689,
+  "vineflower_java": 3689,
+  "shared_paths": 3689,
+  "previously_flagged_in_both": 294,
+  "within_flagged": {
+    "cfr_no_selected_markers": 96,
+    "vineflower_no_selected_markers": 178,
+    "both_with_markers": 92
+  },
+  "all_paths_with_selected_markers": {
+    "cfr_failure": 59,
+    "cfr_control_flow": 263,
+    "vineflower_failure": 382
+  }
+}

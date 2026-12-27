@@ -1,40 +1,39 @@
-# P4 verification guide
+# Reproducing P5
 
-Keep the P3 backup and P4 Android supplement private. Extract them into a common fresh directory. The supplement contains the scripts under p4/scripts, the reviewed source under p4/source and the translated reference under p4/android. The public recovery branch contains reviewed source and evidence. The raw APK and generated class files stay in the private archives.
-
-## Reproduce the comparison
-
-Use Linux with JDK 21, Bash, Python 3, unzip and GNU coreutils. Make a tools/jvm4 directory in the extraction root. Supply these Maven Central jars with their original filenames.
-
-| Group | Artifacts | Version |
-|---|---|---|
-| org.ow2.asm | asm, asm-tree, asm-commons | 9.8 |
-| org.robolectric | android-all | 10-robolectric-5803371 |
-| de.femtopedia.dex2jar | dex-reader-api, dex-reader, dex-ir, dex-translator, d2j-base-cmd, d2j-external | 2.4.28, optional for retranslation |
-| org.ow2.asm | asm-analysis, asm-util | 9.8, optional for retranslation |
-
-Verify the archives before running tests. Only run the checks on the reviewed v1.0.25 inputs. The test harness is not a sandbox for arbitrary jars.
+The public source subset runs offline with Dart 3.14.3 and Python 3. The first command prepares the local catalog assets from the [original v1.0.25 APK](https://github.com/RosendoGaylord/TatkalPro_mobile/releases/tag/v1.0.25). Work from the recovery branch root.
 
 ```bash
-sha256sum -c P3_SHA256SUMS
-sha256sum -c P4_SHA256SUMS
-bash p4/scripts/test.sh
+python3 prepare_assets.py /path/to/TatkalPro_1.0.25.apk
+cd source
+dart analyze lib test
+dart test/verify.dart
+dart test/models.dart
+dart test/p3.dart
+dart test/p5.dart
+dart compile exe test/p5.dart -o /tmp/tatkal-p5
+/tmp/tatkal-p5
 ```
 
-The script prints a temporary build directory containing both trace logs. The projection makes unnamed-package dependencies visible to javac as defpackage. It exposes the synthetic b60(boolean) and i3(Object,int) constructors to javac. The review build uses the Android 10 API jar as a compile-time dependency. Neither the projection nor Android classes are used to execute the comparisons. The isolated test copies recompute JVM stack maps and retain JVM verification.
+[Public run](evidence/p5_public.log) · [Private subset run](evidence/p5_full.log) · [Native tests](evidence/p5_native.log) · [P4 testing](P4_TESTING.md)
 
-To repeat the declaration audit, run `python3 p4/scripts/compare.py` in a working copy. To regenerate the intermediate jar, use `bash p4/scripts/recreate.sh` in a separate copy with no previous p4/android output. The original classes.dex SHA-256 is `d12716adbc86d40bc10e8f6bb5dc3207943fd7828c61142e1bffd7dd2876b035`. The scripts check the digest for the isolated text fixture. Archive metadata can differ across runs.
+## Private archive replay
 
-## How to interpret the tests
+The combined archive includes the earlier checkpoints. Extract it into a fresh directory on a case-sensitive filesystem. Use the archive root. Verify the manifest before regenerating any evidence. Use a working copy for the following commands.
 
-| Fixture | Checks | Scope |
-|---|---:|---|
-| CompareText | 750 + 80 | Redaction and matching against the translated static methods, with synthetic input, five selected package states and different token lists. Five more assertions check defaults and fixed examples. |
-| Trace | 8 | View traversal including nested, missing, null and multiple matches. |
-| Trace | 7 | File and chooser events, including write, close, combined write and close, open, URI and launch failures. |
-| Trace | 104 | Simulated API values 26, 28, 29 and 36. Covers channel state, launch intent availability, foreground failure, timer failure and service destruction. |
-| SessionTrace | 12 | Two priority states with six fake session arrangements each. |
+```bash
+sha256sum -c P5_SHA256SUMS
+bash p5/scripts/check_dart.sh
+bash p5/scripts/verify.sh
+```
 
-The reference is JVM bytecode translated from DEX, so a translation fault could affect the results. Both sides use the same test doubles for the Android framework and helper calls. The API values exercise branches on a JVM. They are not device runs. The trace checks the scheduled delay and callback arguments without waiting or running the scheduler. In i3.smali, the packed switch covers 0 through 28. Selector 29 reaches the default stopSelf call. The session callback is tested separately.
+The full verification needs Bash, Python 3.11 or later with assertions enabled, Unicorn 2.1.4, Dart 3.14.3, JDK 21, GNU coreutils, and the following compile-time jars in tools/jvm4. Use the Maven filenames asm-9.8.jar, asm-tree-9.8.jar, asm-commons-9.8.jar and android-all-10-robolectric-5803371.jar. The translated p4/android/classes.jar is included. Do not install the original APK to run these tests.
 
-The full source for the accessibility service, Flutter engine and plugins has not been verified. A runnable APK, dependency lockfile, original signing key and live end-to-end tests are outside these results.
+## Test boundaries
+
+1. The AOT harness verifies the known APK digest and each range before copying selected ARM64 bytes into a bounded emulator. It models VM allocations, asynchronous returns, exceptions, JSON, URI encoding, byte-list conversion and other runtime helpers. It records the message instead of contacting a platform service. Results verify only exercised paths. Exception landing blocks are entered explicitly for selected synthetic failures.
+2. The Dart code uses synchronous injected replies. The VM and compiled host executable must produce the same results. Compiling the test executable does not build Flutter or Android.
+3. The Android review source compiles against a disposable classpath that makes unnamed classes visible under defpackage and exposes the synthetic p11 constructor to javac. The test compares the translated yv0.l body and two selected dm0.l branches against the new Java source. The harness supplies the relevant incoming locals, recomputes JVM stack maps and substitutes test doubles for framework calls. Neither the original Android service nor the queued workers run.
+4. The bridge test serializes 334 previously tested Dart requests to a local file. The same requests are sent to both Java fixtures. The harness compares arguments, callbacks and side effects recorded by the doubles. It does not exercise Flutter binary codecs, permissions, lifecycle scheduling, or real service responses.
+5. Both complete diagnostic passes are retained in p5/android/cfr and p5/android/vineflower. The comparison ledger checks the Java paths after removing the JADX defpackage prefix. It counts selected CFR exception and structure markers plus Vineflower failure markers. Marker absence is not proof of valid code. Use P1 Smali and release bytes to resolve disagreements.
+
+The scripts and traces in the private archive reference synthetic data. Keep the raw evidence private. No signing key or user credentials are required.

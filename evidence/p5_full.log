@@ -1,0 +1,12 @@
+Dart SDK version: 3.14.3 (stable) (Tue Dec 8 00:01:08 2026 -0800) on "linux_x64"
+Analyzing lib, test...
+No issues found!
+Pool values compared: 8538
+Offline checks: 115 passed. Total: 8653.
+ARM64 comparisons passed: 434
+Additional local checks passed: 83
+P3 ARM64 comparisons passed: 486
+P3 additional local checks passed: 50
+PASS 378 message and result pairs
+Generated: p5 offline replay
+PASS 378 message and result pairs

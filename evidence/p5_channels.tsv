@@ -1,0 +1,7 @@
+channel	pool_id	handler	selector	u00_smali_line	direct_pool_users
+tatkalpro/device	1648	dm0	0	1982	5807,16764,17514
+tatkalpro/native_tap	14971	dm0	1	2006	16594,16847,16848,17507
+tatkalpro/rail	13924	yv0	5	1884	17069,17085
+tatkalpro/railhelper	1909	nv0	27	1920	14924,18495
+tatkalpro/gecko	10285	nq	27	1854	8841,16319
+tatkalpro/geckoview	13298	e60	view	1932	11217,11222
