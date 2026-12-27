@@ -1,0 +1,19 @@
+Analyzing lib, test...
+No issues found!
+Pool values compared: 74
+Offline checks: 115 passed. Total: 189.
+ARM64 comparisons passed: 434
+Additional local checks passed: 83
+P3 ARM64 comparisons passed: 486
+P3 additional local checks passed: 50
+PASS 378 message and result pairs
+PASS 31 P6 Dart GeckoBridge checks
+PASS 522 integrated P6 Batch 2 scenarios (429 Gecko, 93 fallback), 1974 steps (516 incoming), 1158 outgoing calls, 42 view descriptors, dispose-guard + raw-transport + R6259 checks OK
+PASS 17 P6 Batch 3 enum & R17470 async checks
+PASS 22 P7 Batch 1 SeatsScreenController checks
+PASS 40 P7 Batch 3 Live Seats widget checks
+PASS 37 P8 Batch 1-4 checks (synthetic offline models)
+PASS 23 P9 Batch 2 & 5 persistence/serializer checks
+PASS 36 synthetic P12-B5 RunnerSlots checks + 91 private replay cases
+PASS 19 synthetic P12-B6 checks + 22 reset traces + 40 wrapper traces
+PASS 18 synthetic P12-B7 runnerPath checks + 21 private replay cases
