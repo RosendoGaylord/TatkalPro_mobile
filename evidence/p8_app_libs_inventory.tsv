@@ -1,0 +1,27 @@
+short_lib	class_count	func_ref_count	distinct_region_count	classification	evidence	sample_strings
+dUg	3	52	48	confirmed_app_core	Anchor-verified in P6/P7	https://wa.me/[redacted] | https://tatkalpro-android.netlify.app/#howto | manual | auto | Booking through RailOne is coming soon. Use IRCTC Old or New | IRCTC | NEW | OLD
+hUg	3	36	32	confirmed_app_core	Anchor-verified in P6/P7	share | save | fail | PAGE:  | irctc.co.in | irctcipay | UPI | 🔳 Getting the payment QR...
+bUg	3	17	13	confirmed_app_core	Anchor-verified in P6/P7	Cancel PNR  | IRCTC says:  | Refund shown: ₹ | Cancelling cannot be undone. | Which passengers to cancel? (PNR  | All  |  passengers | Only: 
+ZGg	9	116	111	confirmed_app_core	Anchor-verified in P6/P7	"NEW | PHONEPE | RAZORPAY | (function(){   if (window.__tatkalproPnrActive) {     consol | (function(){   if (window.__tatkalproPnrActive) {     consol | (function(){   function pingStatus(msg) {     console.log('T | (function(){   // Priority 1: Close ""Last Transaction Detail | The payment has started. If you stop now, check IRCTC → My T"
+xUg	4	9	9	confirmed_app_core	Anchor-verified in P6/P7	"required | Exception:  | Allow ""Install unknown apps"" for TatkalPro in the screen tha"
+qUg	5	17	16	confirmed_app_core	Anchor-verified in P6/P7	retry | check | Checking  |  on  |  of  | IRCTC is busy — continuing in 10 s… | IRCTC busy, waiting | () => {   const vis = e => !!(e && e.getClientRects().length
+kIg	3	18	17	confirmed_app_core	Anchor-verified in P6/P7	CNF | PNR is 10 digits — it is on the top left of the ticket.
+fUg	3	39	34	confirmed_app_core	Anchor-verified in P6/P7	http | https | TatkalPro | SEATS PAGE:  | Class | Quota | Seats | GENERAL
+TTg	8	8	8	confirmed_app_core	Anchor-verified in P6/P7	sid | navRequest | pageStarted | url | pageFinished | channel | msg | console
+cRg	5	1	1	shared_or_flutter_unclassified	12 refs from ZGg,bUg,dUg,fUg	
+TNg	4	0	0	shared_or_flutter_unclassified	5 refs from ZGg,dUg	
+JMg	6	10	9	shared_or_flutter_unclassified	5 refs from ZGg,bUg,fUg	
+zMg	12	8	8	shared_or_flutter_unclassified	5 refs from ZGg,bUg,fUg	
+RHg	3	0	0	shared_or_flutter_unclassified	4 refs from dUg,kIg	
+WNg	3	0	0	shared_or_flutter_unclassified	4 refs from ZGg,dUg	
+DNg	4	3	3	shared_or_flutter_unclassified	4 refs from ZGg,bUg,fUg	
+TPg	4	0	0	shared_or_flutter_unclassified	3 refs from ZGg,dUg,kIg	
+JHg	10	19	18	shared_or_flutter_unclassified	3 refs from dUg	
+wOg	2	0	0	shared_or_flutter_unclassified	3 refs from dUg	
+hRg	12	2	2	shared_or_flutter_unclassified	3 refs from ZGg	
+yJg	12	0	0	shared_or_flutter_unclassified	3 refs from ZGg	
+bHg	3	74	70	confirmed_app_core_p8	1 refs from ZGg; app_strs=EWALLET_CC; Add Passenger; Edit Passenger; Berth	EWALLET_CC | Add Passenger | Edit Passenger | Berth | Update Passenger
+jIg	6	48	46	confirmed_app_core_p8	1 refs from kIg; app_strs=Enter a 5-digit train number; Train number or name	Enter a 5-digit train number | Train number or name
+eUg	4	11	11	candidate_app_lib_p8	keywords=tatkalpro	mailto:tatkalprosupport@gmail.com | https://tatkalpro-android-buy.netlify.app/
+mUg	3	2	2	candidate_app_lib_p8	keywords=berth	""",berth:"""
+vTg	2	12	12	candidate_app_lib_p8	keywords=tatkalpro	https://tatkalpro-android.netlify.app/ | mailto:tatkalprosupport@gmail.com | https://tatkalpro-android.netlify.app/#howto

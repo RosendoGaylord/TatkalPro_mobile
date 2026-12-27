@@ -1,0 +1,31 @@
+{
+  "total_snapshot_regions_indexed": 18767,
+  "total_snapshot_classes_indexed": 4249,
+  "p8_expanded_inventory_libs": 26,
+  "p8_expanded_inventory_classes": 136,
+  "confirmed_app_core_libs": 11,
+  "confirmed_app_core_classes": 50,
+  "candidate_app_libs": 3,
+  "candidate_app_classes": 9,
+  "identified_app_pool_function_refs": 459,
+  "identified_app_distinct_arm64_regions": 407,
+  "statically_analyzed_regions_p7_p8": 41,
+  "reconstructed_dart_modules_p6_p8": 6,
+  "reconstructed_android_java_files_p4_p7": 10,
+  "differential_verified_arm64_unicorn_cases": 13,
+  "differential_verified_jvm_trace_lines": 521,
+  "synthetic_only_dart_checks_p7_p8": 99,
+  "executable_flutter_widgets": 0,
+  "unresolved_major_components": [
+    "dUg/hUg/bUg/ZGg/xUg/qUg/kIg/bHg/jIg full Flutter widget trees",
+    "eUg/mUg/vTg candidate app libraries",
+    "R8853 raw QB@dart:ui ARGB color floats",
+    "R11227 closure body (uJ@xLg / R3714)",
+    "R8848/R8849 (Sya@qUg)",
+    "shared_preferences_android / secure storage backend calls",
+    "i3.smali timeout switch (0..29)",
+    "p11 rail worker internals",
+    "tatkalpro/railhelper (nv0.l, 5501 Smali lines)",
+    "RailHelperService accessibility walk"
+  ]
+}
