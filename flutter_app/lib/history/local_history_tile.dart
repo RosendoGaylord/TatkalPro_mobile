@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'history_detail.dart';
+import 'history_detail_page.dart';
 import 'local_history.dart';
 import 'history_stats.dart';
 
@@ -56,7 +58,7 @@ class _LocalHistoryTileState extends State<LocalHistoryTile> {
                 appBar: AppBar(title: const Text('Saved bookings')),
                 body: ListView.builder(
                   itemCount: result.rows.length + 1,
-                  itemBuilder: (_, i) {
+                  itemBuilder: (rowContext, i) {
                     if (i == 0) {
                       return Padding(
                         padding: const EdgeInsets.all(12),
@@ -75,6 +77,16 @@ class _LocalHistoryTileState extends State<LocalHistoryTile> {
                     }
                     final r = result.rows[i - 1];
                     return ListTile(
+                      key: ValueKey('history-detail-$i'),
+                      onTap: () {
+                        Navigator.of(rowContext).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => HistoryDetailPage(
+                              detail: HistoryDetail(r),
+                            ),
+                          ),
+                        );
+                      },
                       title: Text('${r.from} → ${r.to}'),
                       subtitle: Text(
                         [

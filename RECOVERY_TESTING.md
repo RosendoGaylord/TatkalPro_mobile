@@ -24,6 +24,6 @@ cd android
 ./gradlew --init-script /path/to/maven-mirror.init.gradle.kts --no-daemon assembleDebug
 ```
 
-[Feature matrix](FEATURE_RECOVERY_MATRIX.md) · [P12-B1 audit](P12_BATCH1_AUDIT.md) · [P12-B2 audit](P12_BATCH2_AUDIT.md) · [P12-B3 audit](P12_BATCH3_AUDIT.md) · [P11 baseline](P11_BASELINE.md) · [Build status](BUILD_STATUS.md) · [Flutter log](evidence/p12_b3_flutter_test.log) · [Stats VM log](evidence/p12_b3_verify_vm.log) · [Stats exe log](evidence/p12_b3_verify_exe.log)
+[Feature matrix](FEATURE_RECOVERY_MATRIX.md) · [P12-B1 audit](P12_BATCH1_AUDIT.md) · [P12-B2 audit](P12_BATCH2_AUDIT.md) · [P12-B3 audit](P12_BATCH3_AUDIT.md) · [P12-B4 audit](P12_BATCH4_AUDIT.md) · [P11 baseline](P11_BASELINE.md) · [Build status](BUILD_STATUS.md) · [Flutter log](evidence/p12_b4_flutter_test.log) · [Details VM log](evidence/p12_b4_verify_vm.log) · [Details exe log](evidence/p12_b4_verify_exe.log)
 
 Never publish debug APKs or commit raw APK assets/recovery evidence to the public repository.
