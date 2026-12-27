@@ -1,0 +1,23 @@
+# Reconstructed recovery Flutter project for TatkalPro Mobile v1.0.25.
+# Original pubspec.yaml is not recoverable from the release APK.
+# This separate project preserves repo/source/ untouched and contains ONLY
+# executable reconstructed UI representations backed by verified binary evidence.
+name: tatkalpro_recovery
+description: Reconstructed executable Flutter UI representation (TatkalPro Mobile v1.0.25 recovery).
+publish_to: 'none'
+version: 1.0.25+517805
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

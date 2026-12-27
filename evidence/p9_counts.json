@@ -1,0 +1,22 @@
+{
+  "identified_app_pool_function_refs": 459,
+  "identified_app_distinct_arm64_regions": 407,
+  "statically_analyzed_regions_p7_p8_p9": 55,
+  "reconstructed_dart_modules_p6_p9": 7,
+  "reconstructed_android_java_files_p4_p7": 10,
+  "binary_verified_routines_unicorn_cases": 13,
+  "binary_verified_jvm_diff_lines": 521,
+  "synthetic_only_dart_checks_p7_p9": 122,
+  "executable_flutter_widgets": 6,
+  "working_application_screens_reconstructed": 6,
+  "flutter_widget_tests_passed": 7,
+  "unresolved_major_components": [
+    "Full original source/pixel-level UI parity for all screens (reconstructed representations only)",
+    "hUg (Payment/QR), bUg (Cancel PNR), ZGg (Agent runner), xUg (Update dialog), qUg (Seat scraper), kIg (PNR lookup)",
+    "Raw QB@dart:ui ARGB color floats in R8853",
+    "R11227 closure body (uJ@xLg / R3714) and R8848/R8849 (Sya@qUg)",
+    "Full tp_license_v1 verification logic (preserved untouched)",
+    "i3.smali timeout switch (0..29), p11 rail worker internals, tatkalpro/railhelper (nv0.l), RailHelperService accessibility walk",
+    "Original pubspec.yaml, signing key, server backend, and native plugin runtime wiring in flutter_app"
+  ]
+}
