@@ -1,0 +1,38 @@
+00:00 +0: loading /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_integrity_test.dart
+00:00 +0: P12 hidden first passenger then edit
+00:00 +0 -1: P12 hidden first passenger then edit [E]
+  Bad state: Hidden first row lost or overwritten
+  test/p12_integrity_test.dart 10:12  check
+  test/p12_integrity_test.dart 56:3   exercise
+  
+00:00 +0 -1: P12 hidden first passenger then remove
+00:00 +0 -2: P12 hidden first passenger then remove [E]
+  Bad state: Hidden first row lost or overwritten
+  test/p12_integrity_test.dart 10:12  check
+  test/p12_integrity_test.dart 56:3   exercise
+  
+00:00 +0 -2: P12 hidden first passenger then save
+00:00 +0 -3: P12 hidden first passenger then save [E]
+  Bad state: Hidden first row lost or overwritten
+  test/p12_integrity_test.dart 10:12  check
+  test/p12_integrity_test.dart 56:3   exercise
+  
+00:00 +0 -3: P12 valid JSON, wrong field type in cfg_secure
+00:00 +0 -4: P12 valid JSON, wrong field type in cfg_secure [E]
+  Bad state: Init threw. Legacy still present = false
+  test/p12_integrity_test.dart 86:9  main.<fn>
+  
+00:00 +0 -4: P12 valid JSON, wrong field type in cfg
+00:00 +0 -5: P12 valid JSON, wrong field type in cfg [E]
+  Bad state: Init threw. Legacy still present = false
+  test/p12_integrity_test.dart 86:9  main.<fn>
+  
+00:00 +0 -5: P12 control valid migration, independent md/mo, station restart
+00:00 +1 -5: Some tests failed.
+
+Failing tests:
+  /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_integrity_test.dart: P12 hidden first passenger then edit
+  /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_integrity_test.dart: P12 hidden first passenger then remove
+  /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_integrity_test.dart: P12 hidden first passenger then save
+  /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_integrity_test.dart: P12 valid JSON, wrong field type in cfg
+  /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_integrity_test.dart: P12 valid JSON, wrong field type in cfg_secure

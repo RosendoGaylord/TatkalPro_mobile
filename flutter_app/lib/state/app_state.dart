@@ -434,48 +434,63 @@ class AppStateController extends ChangeNotifier {
   /// Enforces `R07064` / `R07065` max 6 passengers. Returns `true` if added.
   bool addPassenger(RecoveredPassenger pax) {
     if (passengers.length >= PassengerFormOptions.maxPassengers) return false;
-    passengers.add(pax);
     final prior = _priorForPatch();
-    if (prior != null) {
-      final rows = cloneRawPassengerRows(prior)..add(mergePassengerRow(pax));
-      _persistPatch(patchSettingsMap(prior, passengers: rows));
+    if (prior == null) {
+      notifyListeners();
+      return false;
     }
+    final rows = cloneRawPassengerRows(prior)..add(mergePassengerRow(pax));
+    passengers.add(pax);
+    _persistPatch(patchSettingsMap(prior, passengers: rows));
     notifyListeners();
     return true;
   }
 
   /// Merges updated fields into the target passenger row, preserving any
   /// unknown extra keys on that row and all untouched rows verbatim.
+  /// Validates visible-to-physical slot mapping BEFORE mutating UI state.
   void updatePassenger(int index, RecoveredPassenger pax) {
     if (index < 0 || index >= passengers.length) return;
-    passengers[index] = pax;
     final prior = _priorForPatch();
-    if (prior != null) {
-      final rows = cloneRawPassengerRows(prior);
-      if (index < rows.length && rows[index] is Map) {
-        rows[index] = mergePassengerRow(
-          pax,
-          existingRow: rows[index] as Map<dynamic, dynamic>,
-        );
-      } else if (index < rows.length) {
-        rows[index] = mergePassengerRow(pax);
-      } else {
-        rows.add(mergePassengerRow(pax));
-      }
-      _persistPatch(patchSettingsMap(prior, passengers: rows));
+    if (prior == null) {
+      notifyListeners();
+      return;
     }
+    final rows = cloneRawPassengerRows(prior);
+    final slots = _visibleSlots(rows);
+    if (slots.length != passengers.length || index >= slots.length) {
+      _mappingError();
+      return;
+    }
+    final slot = slots[index];
+    rows[slot] = mergePassengerRow(
+      pax,
+      existingRow: rows[slot] as Map<dynamic, dynamic>,
+    );
+    passengers[index] = pax;
+    _persistPatch(patchSettingsMap(prior, passengers: rows));
     notifyListeners();
   }
 
+  /// Removes the physical row corresponding to visible `index`.
+  /// Validates mapping BEFORE mutating UI state and re-syncs visible rows from
+  /// the updated raw list so overflow records (>6 valid rows) never cause drift.
   void removePassenger(int index) {
     if (index < 0 || index >= passengers.length) return;
-    passengers.removeAt(index);
     final prior = _priorForPatch();
-    if (prior != null) {
-      final rows = cloneRawPassengerRows(prior);
-      if (index < rows.length) rows.removeAt(index);
-      _persistPatch(patchSettingsMap(prior, passengers: rows));
+    if (prior == null) {
+      notifyListeners();
+      return;
     }
+    final rows = cloneRawPassengerRows(prior);
+    final slots = _visibleSlots(rows);
+    if (slots.length != passengers.length || index >= slots.length) {
+      _mappingError();
+      return;
+    }
+    rows.removeAt(slots[index]);
+    _syncPassengersFromRows(rows);
+    _persistPatch(patchSettingsMap(prior, passengers: rows));
     notifyListeners();
   }
 
@@ -486,12 +501,22 @@ class AppStateController extends ChangeNotifier {
     final prior = _priorForPatch();
     if (prior == null) return;
     final existingRows = cloneRawPassengerRows(prior);
-    final mergedRows = <Object?>[];
+    final mergedRows = List<Object?>.of(existingRows);
+    final slots = _visibleSlots(existingRows);
+    if (slots.length != passengers.length && existingRows.isNotEmpty) {
+      _mappingError();
+      return;
+    }
     for (var i = 0; i < passengers.length; i++) {
-      final row = i < existingRows.length && existingRows[i] is Map
-          ? existingRows[i] as Map<dynamic, dynamic>
-          : null;
-      mergedRows.add(mergePassengerRow(passengers[i], existingRow: row));
+      if (existingRows.isEmpty) {
+        mergedRows.add(mergePassengerRow(passengers[i]));
+      } else {
+        final slot = slots[i];
+        mergedRows[slot] = mergePassengerRow(
+          passengers[i],
+          existingRow: existingRows[slot] as Map<dynamic, dynamic>,
+        );
+      }
     }
     _persistPatch(
       patchSettingsMap(
@@ -593,41 +618,88 @@ class AppStateController extends ChangeNotifier {
         : (upiId.trim().isEmpty ? 'APP' : 'ID');
     walletFlag = map['wf'] == true;
     scheduleDelay = ((map['sd'] as num?)?.toInt() ?? 10).clamp(-60, 59);
-    passengers.clear();
     final rawPax = map['pax'];
     if (rawPax is List) {
-      for (final item in rawPax) {
-        if (passengers.length >= PassengerFormOptions.maxPassengers) break;
-        if (item is Map) {
-          final name = (item['name'] as String?) ?? '';
-          final ageRaw = item['age'];
-          final age = ageRaw is int ? ageRaw : int.tryParse('$ageRaw') ?? 0;
-          if (name.isNotEmpty && age >= 1 && age <= 125) {
-            passengers.add(
-              RecoveredPassenger(
-                fullName: name,
-                age: age,
-                gender: (item['gender'] as String?) ?? 'M',
-                berth: PassengerFormOptions.normalizeBerth(
-                  (item['berth'] as String?) ?? 'LB',
-                ),
-                catering: PassengerFormOptions.normalizeCatering(
-                  (item['catering'] as String?) ?? 'Veg',
-                ),
-              ),
-            );
-          }
-        }
-      }
+      _syncPassengersFromRows(rawPax);
+    } else {
+      passengers.clear();
     }
     notifyListeners();
+  }
+
+  void _syncPassengersFromRows(List<Object?> rows) {
+    passengers.clear();
+    for (final slot in _visibleSlots(rows)) {
+      final item = rows[slot] as Map<dynamic, dynamic>;
+      final name = item['name'] as String;
+      final age = _parseEligibleAge(item['age'])!;
+      passengers.add(
+        RecoveredPassenger(
+          fullName: name,
+          age: age,
+          gender: (item['gender'] as String?) ?? 'M',
+          berth: PassengerFormOptions.normalizeBerth(
+            (item['berth'] as String?) ?? 'LB',
+          ),
+          catering: PassengerFormOptions.normalizeCatering(
+            (item['catering'] as String?) ?? 'Veg',
+          ),
+        ),
+      );
+    }
+  }
+
+  void _mappingError() {
+    writesBlocked = true;
+    lastPersistenceError = 'Passenger mapping changed. Reload before editing.';
+    notifyListeners();
+  }
+
+  static int? _parseEligibleAge(Object? ageRaw) {
+    final age = ageRaw is int ? ageRaw : int.tryParse('$ageRaw');
+    if (age == null || age < 1 || age > 125) return null;
+    return age;
+  }
+
+  // Use the same eligibility rule as restore, keeping physical row offsets.
+  static List<int> _visibleSlots(List<Object?> rows) {
+    final slots = <int>[];
+    for (var i = 0; i < rows.length; i++) {
+      if (slots.length >= PassengerFormOptions.maxPassengers) break;
+      final row = rows[i];
+      if (row is! Map) continue;
+      final name = row['name'];
+      if (name is String &&
+          name.isNotEmpty &&
+          _parseEligibleAge(row['age']) != null) {
+        slots.add(i);
+      }
+    }
+    return slots;
+  }
+
+  // Check types consumed by restore before legacy migration can delete anything.
+  static bool _readable(Map<String, Object?> m) {
+    for (final k in const ['f', 't', 'dd', 'tr', 'cl', 'q', 'wv', 'pm', 'ui', 'um']) {
+      if (m[k] != null && m[k] is! String) return false;
+    }
+    final delay = m['sd'];
+    if (delay != null && (delay is! num || !delay.isFinite)) return false;
+    final rows = m['pax'];
+    if (rows == null) return true;
+    if (rows is! List) return false;
+    for (final row in rows.whereType<Map>()) {
+      for (final k in const ['name', 'gender', 'berth', 'catering']) {
+        if (row[k] != null && row[k] is! String) return false;
+      }
+    }
+    return true;
   }
 
   static Map<String, Object?>? _tryDecodeMap(String raw) {
     try {
       final decoded = jsonDecode(raw);
-      if (decoded is Map<String, Object?>) return decoded;
-      if (decoded is Map) return Map<String, Object?>.from(decoded);
+      if (decoded is Map<String, Object?> && _readable(decoded)) return decoded;
       return null;
     } on FormatException {
       return null;

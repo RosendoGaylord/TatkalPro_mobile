@@ -21,7 +21,8 @@
 | `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | `backup/p10-debug-apk` | `b4befd0a7c021840206c29ab71d93feaec8ebe07` | Preserved private P10 debug APK |
 | `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | `backup/environment-p10` | `0b2a4cbe460a8407831c97bbf1468cdbae16c7a6` | Reproducible environment setup scripts & Maven mirror init script |
 | `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | `backup/p11-batch6` | `f115e2530d9a1c5199f7f2eba7bd37cc8f0fa95b` | Preserved cumulative P11 Batch 6 archive (`157,997,978` B) |
-| `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | **`backup/p11-1`** | **`6aac4f8d697b4b6c164e0223eabccb49c54abc04`** | **LATEST** cumulative P11.1 persistence audit archive (`159,652,569` B, SHA-256 `7d0529af20e13745872a7cdd3e84a2f519f8834ca991f1b42cf97992af052e3b`, `16,257` manifest entries, independently cloned & verified) |
+| `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | `backup/p11-1` | `6aac4f8d697b4b6c164e0223eabccb49c54abc04` | Preserved cumulative P11.1 persistence audit archive (`159,652,569` B) |
+| `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | **`backup/p12-batch1`** | **`8fa7fad1061d555c8706fd70c75a139f7f366936`** | **LATEST** cumulative P12 Batch 1 archive (`161,409,306` B, SHA-256 `687b4450f7a9359bfe3d5da0aa7a6a6822e1fedf08d5f113f5c66d02a678478c`, `16,340` manifest entries, independently cloned & verified) |
 
 ---
 
