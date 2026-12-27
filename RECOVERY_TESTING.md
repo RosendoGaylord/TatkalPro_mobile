@@ -1,4 +1,4 @@
-# Reproducing P1–P9 (Including `flutter_app/` Widget Tests)
+# Reproducing P1–P10
 
 Activate the recovery environment (`source /opt/recovery-tools/env.sh`) and work from the recovery branch root.
 
@@ -7,40 +7,21 @@ Activate the recovery environment (`source /opt/recovery-tools/env.sh`) and work
 python3 prepare_assets.py /path/to/TatkalPro_1.0.25.apk
 cd source
 dart-3.14.3 analyze lib test
-dart-3.14.3 run test/verify.dart
-dart-3.14.3 run test/models.dart
-dart-3.14.3 run test/p3.dart
-dart-3.14.3 run test/p5.dart
-dart-3.14.3 run test/p6.dart
-dart-3.14.3 run test/p6_batch2.dart
-dart-3.14.3 run test/p6_batch3.dart
-dart-3.14.3 run test/p7_batch1.dart
-dart-3.14.3 run test/p7_batch3.dart
-dart-3.14.3 run test/p8.dart
-dart-3.14.3 run test/p9.dart
+for t in verify models p3 p5 p6 p6_batch2 p6_batch3 p7_batch1 p7_batch3 p8 p9; do
+  dart-3.14.3 run "test/${t}.dart"
+done
 
 # 2. Separate recovery Flutter project (Flutter 3.50.0)
 cd ../flutter_app
 flutter pub get
 flutter analyze --no-fatal-infos
 flutter test -r expanded
+
+# 3. Optional isolated local debug build (using private work/p10/maven-mirror.init.gradle.kts)
+cd android
+./gradlew --init-script /path/to/maven-mirror.init.gradle.kts --no-daemon assembleDebug
 ```
 
-[P9 baseline](P9_BASELINE.md) · [P9 inventory](P9_INVENTORY.md) · [P9 testing](P9_TESTING.md) · [Build status](BUILD_STATUS.md) · [Dart log](evidence/p9_dart_verify.log) · [Flutter log](evidence/p9_flutter_test.log)
+[Feature matrix](FEATURE_RECOVERY_MATRIX.md) · [P10 baseline](P10_BASELINE.md) · [P10 testing](P10_TESTING.md) · [Build status](BUILD_STATUS.md) · [Flutter log](evidence/p10_flutter_test.log) · [Build log](evidence/p10_debug_build_mirror.log)
 
-## Private Archive Replay
-
-Extract `TatkalPro_Mobile_v1.0.25_P9_Batch6_Recovery.zip` with `tools/jvm4` populated:
-
-```bash
-sha256sum -c P9_BATCH6_SHA256SUMS
-bash p4/scripts/test.sh
-bash p5/scripts/verify.sh
-bash p6/scripts/gecko/test.sh
-bash p6_batch3/scripts/prompt/test.sh
-bash p7_batch5/scripts/diff_test.sh
-/opt/recovery-tools/venv/bin/python p7_batch3/scripts/emulate_p7_batch3.py
-/opt/recovery-tools/venv/bin/python p9/scripts/analyze_p9_b2_b5.py
-```
-
-All tests use synthetic offline fixtures. Never publish debug APKs or commit raw recovery evidence to the public repository.
+Never publish debug APKs or commit raw APK assets/recovery evidence to the public repository.

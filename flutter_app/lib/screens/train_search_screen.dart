@@ -1,10 +1,15 @@
 // Reconstructed executable Flutter representation of `jIg` R7736, R7778, R7787.
+// Supports optional caller-supplied `List<TrainEntry>` catalog filtering
+// (real staged `trains.txt` at runtime or explicit test fixtures in tests).
 import 'package:flutter/material.dart';
+
+import '../data/catalog_loader.dart';
 
 class TrainSearchScreen extends StatefulWidget {
   const TrainSearchScreen({
     super.key,
     this.initialQuery = '',
+    this.trains = const <TrainEntry>[],
     required this.onTrainSelected,
   });
 
@@ -14,6 +19,7 @@ class TrainSearchScreen extends StatefulWidget {
   ];
 
   final String initialQuery;
+  final List<TrainEntry> trains;
   final ValueChanged<String> onTrainSelected;
 
   @override
@@ -44,6 +50,7 @@ class _TrainSearchScreenState extends State<TrainSearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final matches = CatalogLoader.filterTrains(widget.trains, _ctrl.text);
     return Scaffold(
       appBar: AppBar(title: const Text('Train number or name')),
       body: Padding(
@@ -54,6 +61,7 @@ class _TrainSearchScreenState extends State<TrainSearchScreen> {
             TextField(
               key: const Key('trainSearchField'),
               controller: _ctrl,
+              onChanged: (_) => setState(() {}),
               decoration: const InputDecoration(
                 hintText: 'Train number or name',
               ),
@@ -68,7 +76,7 @@ class _TrainSearchScreenState extends State<TrainSearchScreen> {
               onPressed: _submit,
               child: const Text('Check code'),
             ),
-            const SizedBox(height: 24.0),
+            const SizedBox(height: 16.0),
             Wrap(
               spacing: 8.0,
               runSpacing: 8.0,
@@ -76,6 +84,25 @@ class _TrainSearchScreenState extends State<TrainSearchScreen> {
                   .map((c) => Chip(label: Text(c)))
                   .toList(),
             ),
+            if (widget.trains.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 12.0),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: matches.length,
+                  itemBuilder: (_, idx) {
+                    final tr = matches[idx];
+                    return ListTile(
+                      key: Key('trainResult_${tr.number}'),
+                      title: Text('${tr.number} • ${tr.name}'),
+                      onTap: () {
+                        widget.onTrainSelected(tr.number);
+                        Navigator.of(context).pop();
+                      },
+                    );
+                  },
+                ),
+              ),
+            ],
           ],
         ),
       ),

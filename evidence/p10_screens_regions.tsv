@@ -1,0 +1,28 @@
+short_lib	region	start	bytes	sha256	strings
+hUg	R8903	0x471d38	76	07a4f53bbb94fa9b3248deb8aee6bc659e86ff44e2f283200f76e2142d1342d0	share
+hUg	R8904	0x471d84	76	57d7dabbbb737e6e86350c9a40ab58fbe975c3a3d613097a75adea56012de8b5	save
+hUg	R8913	0x4720dc	116	0573fcca0be17e352f57e20e6cc47afe79aafd289d65958da655f8259041ec03	ok | fail
+hUg	R9510	0x492de8	140	bbafa2a68a4a5e8b1361df98cba43043a741cba54bf3b3e84f13c849d41bccae	PAGE: 
+hUg	R9531	0x493eec	1428	09265d31e50bbd57c11b7fddd73939a200ae8ed2cb424cc09c02b55623f12d6c	irctc.co.in | irctcipay | UPI | QR | 🔳 Getting the payment QR... | CREDIT_CARD | EWALLET_CC | DEBIT_CARD | EWALLET_DC | EWALLET_UPI | 💳 IRCTC iPay — your saved  | UPI ID
+hUg	R9535	0x4945a0	428	71de9c724d3fd57e183f864ccab23737c3fcf99b237837ca6f86053b6fc0a87c	am
+hUg	R9536	0x49474c	276	24366987c4e9d90f9023b0ea34abd4535cfbb0fa8537f3bbf06ee1d74fe0fa3d	QR: | UPI:
+hUg	R9537	0x494860	316	01853a9d4e7319e502d9999ac9bc087eb324fbd363e9a0f48212aa36fdf59470	amt
+hUg	R17499	0x64d4d4	148	34574f634b5f5513becc9952d29581666ee3200b438287496c6c2b9640a79a1f	👛 Refreshing balance... | Balance updated
+hUg	R17594	0x658220	540	6e4f5930b1cd4132fafba5219514877775eb8f5dac32fc0dbd783f31a3f1b9a1	http | https | ok | 📲 Approve the payment in your UPI app, then come back here | ⚠️ Could not open the payment app (
+bUg	R9499	0x4920e4	976	7298ade0825bca1ff4b822e51faf5e52a37d89ee7fb65929e377b68a0d30cc4f	Cancel PNR  | IRCTC says:  |    | Refund shown: ₹ | Cancelling cannot be undone.
+bUg	R9503	0x492668	1180	a04d2f0591f1212e5da1d3fb00977fcf00c977a052f030e4f186e6c90100c10e	Which passengers to cancel? (PNR  | All  |  passengers | Only: 
+bUg	R9506	0x492c0c	96	e5849b6bec05251ff744aace5ba8bec88f5bd7127d7ecb24fe570eb01a1a68a7	all
+bUg	R9510	0x492de8	140	bbafa2a68a4a5e8b1361df98cba43043a741cba54bf3b3e84f13c849d41bccae	PAGE: 
+xUg	R8610	0x4567d4	144	7a26bbf798d4604e4fa72521779bd52b81f437ed42d11b1e7662e2873accd23f	required
+xUg	R8971	0x4760c4	140	68aeb5fbe50b1914a95efa0808dc8adce309b02e02e6e114c869bdcf64781cf8	Exception: 
+xUg	R8972	0x476150	44	49a4f87b3f12c5be09edfdf3bfeea20b88e27478b7d1dec48def40452331a433	"Allow ""Install unknown apps"" for TatkalPro in the screen that opened, "
+kIg	R7821	0x418484	68	1ec653f8daf669e5b8823aaf810a262c8c4bc64552335984a4b5e7dd45206277	CNF
+kIg	R7832	0x419818	36	069e84a11042fa0ce838ff28eadeda2b31d5bcb2335fba673bfa9548cf630ba1	PNR is 10 digits — it is on the top left of the ticket.
+eUg	R8596	0x455b5c	76	23b82ea506673c0347347fbe5d7a67ef87b324083fbb6b41adb923e4498d5830	mailto:[redacted]
+eUg	R8597	0x455ba8	76	eb3a82123ad97ab5030a8c5cc02331cd75dace7518077fc251e5d23529139ac7	https://wa.me/[redacted]
+eUg	R8741	0x462220	140	aef74bc52249b7cb7b0832cc40160b841be01d572d087b1c56cc04ef3a801fcb	https://tatkalpro-android-buy.netlify.app/ | ?did=
+vTg	R11240	0x51c4c4	76	0840fbfd09e8ce888af387f4bafd1d14544f4b34fa048f70a52f730410496181	https://tatkalpro-android.netlify.app/
+vTg	R11242	0x51c550	76	8d23841956d6ff889f2f817d999edb8695cbeea928d4fbc8a81d8f8f0e780ada	mailto:[redacted]
+vTg	R11243	0x51c59c	76	2a6d0412c82028bb9f05603c16cf26ec4739351d03e541bbaef70cb6c1686fe2	https://wa.me/[redacted]
+vTg	R11244	0x51c5e8	76	0380eac95fcb2d5701891f97118f5ccbde8503e202633cb4585cfed6a1a818c1	https://tatkalpro-android.netlify.app/#howto
+vTg	R11250	0x51c820	564	5a7c7b9611b244d91796fc6ba138e017823921115f81af8e65978441f28c2f46	Aub

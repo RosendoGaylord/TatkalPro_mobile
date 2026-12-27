@@ -1,4 +1,5 @@
 // Reconstructed executable Flutter representation of `bHg` R7061 & R7063.
+// Supports both Add and Edit modes (`initialPassenger`).
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -22,10 +23,12 @@ class PassengerFormScreen extends StatefulWidget {
   const PassengerFormScreen({
     super.key,
     this.isEditing = false,
+    this.initialPassenger,
     required this.onSaved,
   });
 
   final bool isEditing;
+  final RecoveredPassenger? initialPassenger;
   final ValueChanged<RecoveredPassenger> onSaved;
 
   @override
@@ -33,11 +36,15 @@ class PassengerFormScreen extends StatefulWidget {
 }
 
 class _PassengerFormScreenState extends State<PassengerFormScreen> {
-  final _nameCtrl = TextEditingController();
-  final _ageCtrl = TextEditingController();
-  String _gender = 'M';
-  String _berth = 'LB';
-  String _catering = 'V';
+  late final TextEditingController _nameCtrl = TextEditingController(
+    text: widget.initialPassenger?.fullName ?? '',
+  );
+  late final TextEditingController _ageCtrl = TextEditingController(
+    text: widget.initialPassenger != null ? '${widget.initialPassenger!.age}' : '',
+  );
+  late String _gender = widget.initialPassenger?.gender ?? 'M';
+  late String _berth = widget.initialPassenger?.berth ?? 'LB';
+  late String _catering = widget.initialPassenger?.catering ?? 'V';
   String? _error;
 
   @override

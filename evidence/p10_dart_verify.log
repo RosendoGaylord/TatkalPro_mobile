@@ -1,0 +1,29 @@
+=== P10 Full Public Dart Regression (P1-P9) ===
+2026-12-27T14:33:20Z
+Dart SDK version: 3.14.3 (stable) (Tue Dec 8 00:01:08 2026 -0800) on "linux_x64"
+PASS gecko_bridge.dart byte-identical to 74be599
+Analyzing lib, test...
+No issues found!
+Pool values compared: 74
+Offline checks: 115 passed. Total: 189.
+ARM64 comparisons passed: 434
+Additional local checks passed: 83
+P3 ARM64 comparisons passed: 486
+P3 additional local checks passed: 50
+PASS 378 message and result pairs
+PASS 31 P6 Dart GeckoBridge checks
+PASS 522 integrated P6 Batch 2 scenarios (429 Gecko, 93 fallback), 1974 steps (516 incoming), 1158 outgoing calls, 42 view descriptors, dispose-guard + raw-transport + R6259 checks OK
+PASS 17 P6 Batch 3 enum & R17470 async checks
+PASS 22 P7 Batch 1 SeatsScreenController checks
+Generated: /tmp/p7b1.V5ZU9z
+PASS 22 P7 Batch 1 SeatsScreenController checks
+PASS 40 P7 Batch 3 Live Seats widget checks
+Generated: /tmp/p7b3.xrrOmx
+PASS 40 P7 Batch 3 Live Seats widget checks
+PASS 37 P8 Batch 1-4 checks (synthetic offline models)
+Generated: /tmp/p8.71JSIp
+PASS 37 P8 Batch 1-4 checks (synthetic offline models)
+PASS 23 P9 Batch 2 & 5 persistence/serializer checks
+Generated: /tmp/p9.B8iXnQ
+PASS 23 P9 Batch 2 & 5 persistence/serializer checks
+=== ALL P1-P9 DART REGRESSIONS PASSED ===
