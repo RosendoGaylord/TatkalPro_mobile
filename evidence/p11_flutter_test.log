@@ -1,0 +1,23 @@
+00:00 +0: loading /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart
+00:00 +0: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B1: Async device persistence, legacy cfg migration, and tp_license_v1 untouched
+00:00 +1: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B1: Max 6 passengers enforcement, removePassenger & JS serializer
+00:00 +2: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B2: CatalogLoader verifies locally staged real APK assets when present
+00:00 +3: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: Domain helpers (PnrRules, UpiAmountParser, NativeChannelContracts)
+00:00 +4: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: LiveSeatsSummarySheet uses exact binary-recovered R8853 ARGB colors
+00:00 +5: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: LiveSeatsSummarySheet uses exact binary-recovered R8853 ARGB colors
+00:00 +6: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: LiveSeatsSummarySheet uses exact binary-recovered R8853 ARGB colors
+00:00 +7: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: HomeScreen renders 8 destinations and readiness states
+00:01 +8: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: PassengerFormScreen exposes all 6 R7061 berths & 6 catering options
+00:01 +9: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: PassengerFormScreen exposes all 6 R7061 berths & 6 catering options
+00:01 +10: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: PassengerFormScreen enforces R7061 filter and R7063 validation
+00:02 +11: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: PassengersScreen delete button and max-6 notice
+00:02 +12: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: TrainSearchScreen validates 5-digit number and shows 13 coaches
+00:02 +13: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: TrainSearchScreen validates 5-digit number and shows 13 coaches
+00:02 +14: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: CancelPnrScreen supports partial & all selection confirmation
+00:02 +15: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: CancelPnrScreen supports partial & all selection confirmation
+00:02 +16: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: LiveSeatsSummarySheet displays 3 tiles and pops before save
+00:02 +17: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: Payment, Licence, Help, Update screens & Home integration
+00:03 +18: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: Integration: pushed JourneyPlannerScreen immediately updates after station & train selection
+00:04 +19: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: Integration: Passenger add, edit, persist & Home readiness update
+00:04 +20: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: Integration: JourneyPlanner mode/site updates rebuild immediately
+00:05 +21: All tests passed!

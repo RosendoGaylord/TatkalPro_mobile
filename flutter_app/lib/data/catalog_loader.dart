@@ -1,7 +1,8 @@
 // Parser & filtering helpers for original APK `CODE|Name` station and
-// `NUMBER|Name` train catalogs (`assets/stations.txt`, `assets/trains.txt`).
+// `NUMBER|Name` train catalogs (`assets/stations.txt`, `assets/trains.txt`),
+// plus `extra_trains` merge matching `R17496`/`R08897`.
 // Raw APK asset files are NOT bundled in the public repository; stage them
-// locally or supply explicit test fixtures (kept separate from runtime data).
+// locally with `tool/stage_assets.py` or supply explicit test fixtures.
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../screens/station_picker_screen.dart';
@@ -12,11 +13,26 @@ class TrainEntry {
   final String name;
 }
 
+class BundledCatalog {
+  const BundledCatalog({
+    required this.stations,
+    required this.trains,
+    required this.stationsLoadedFromAsset,
+    required this.trainsLoadedFromAsset,
+  });
+
+  final List<StationEntry> stations;
+  final List<TrainEntry> trains;
+  final bool stationsLoadedFromAsset;
+  final bool trainsLoadedFromAsset;
+}
+
 class CatalogLoader {
   CatalogLoader._();
 
   static const String stationsAssetPath = 'assets/stations.txt';
   static const String trainsAssetPath = 'assets/trains.txt';
+  static const int maxExtraTrains = 200; // R17496 / R08897
 
   /// Parses pipe-delimited `CODE|Name` lines from original `stations.txt`.
   static List<StationEntry> parseStations(String raw) {
@@ -50,6 +66,42 @@ class CatalogLoader {
           name: t.substring(idx + 1).trim(),
         ),
       );
+    }
+    return out;
+  }
+
+  /// Parses `extra_trains` string list (`CODE|Name`) saved in SharedPreferences.
+  static List<TrainEntry> parseExtraTrains(List<String> rows) {
+    final out = <TrainEntry>[];
+    for (final row in rows) {
+      final t = row.trim();
+      final idx = t.indexOf('|');
+      if (idx <= 0 || idx == t.length - 1) continue;
+      out.add(
+        TrainEntry(
+          number: t.substring(0, idx).trim(),
+          name: t.substring(idx + 1).trim(),
+        ),
+      );
+    }
+    return out;
+  }
+
+  /// Merges user-saved `extra_trains` ahead of bundled trains (deduplicated by number).
+  static List<TrainEntry> mergeTrains(
+    List<TrainEntry> bundled,
+    List<String> extraRows,
+  ) {
+    if (extraRows.isEmpty) return bundled;
+    final extra = parseExtraTrains(extraRows);
+    if (extra.isEmpty) return bundled;
+    final seen = <String>{};
+    final out = <TrainEntry>[];
+    for (final tr in extra) {
+      if (seen.add(tr.number)) out.add(tr);
+    }
+    for (final tr in bundled) {
+      if (seen.add(tr.number)) out.add(tr);
     }
     return out;
   }
@@ -102,5 +154,21 @@ class CatalogLoader {
     } catch (_) {
       return const <TrainEntry>[];
     }
+  }
+
+  /// Loads both staged APK catalogs concurrently at app startup.
+  static Future<BundledCatalog> loadBundledCatalog() async {
+    final results = await Future.wait<Object>(<Future<Object>>[
+      loadBundledStations(),
+      loadBundledTrains(),
+    ]);
+    final stations = results[0] as List<StationEntry>;
+    final trains = results[1] as List<TrainEntry>;
+    return BundledCatalog(
+      stations: stations,
+      trains: trains,
+      stationsLoadedFromAsset: stations.isNotEmpty,
+      trainsLoadedFromAsset: trains.isNotEmpty,
+    );
   }
 }

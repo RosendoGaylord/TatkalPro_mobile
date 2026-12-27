@@ -1,3 +1,5 @@
 /source/assets/
+/flutter_app/assets/stations.txt
+/flutter_app/assets/trains.txt
 *.apk
 .dart_tool/

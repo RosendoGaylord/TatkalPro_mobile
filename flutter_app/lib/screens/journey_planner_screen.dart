@@ -2,6 +2,8 @@
 // Preserves observed booking modes ('manual'/'auto'), sites ('IRCTC OLD'/
 // 'IRCTC NEW'/'RailOne'), station field keys ('fromField'/'toField'), and
 // layout constants (13.0, 11.0, 24.0, 12.0).
+// P11 update: adds journey date (`dd`), active train/class/quota summary, and
+// schedule delay (`sd`, clamped -60..59) control.
 import 'package:flutter/material.dart';
 
 class JourneyPlannerScreen extends StatelessWidget {
@@ -11,8 +13,15 @@ class JourneyPlannerScreen extends StatelessWidget {
     required this.bookingSite,
     required this.fromCode,
     required this.toCode,
+    this.journeyDate = '',
+    this.trainNumber = '',
+    this.travelClass = '3A',
+    this.quota = 'TQ',
+    this.scheduleDelay = 10,
     required this.onModeChanged,
     required this.onSiteChanged,
+    this.onDateChanged,
+    this.onScheduleDelayChanged,
     required this.onPickFrom,
     required this.onPickTo,
     required this.onOpenTrainSearch,
@@ -23,8 +32,15 @@ class JourneyPlannerScreen extends StatelessWidget {
   final String bookingSite;
   final String fromCode;
   final String toCode;
+  final String journeyDate;
+  final String trainNumber;
+  final String travelClass;
+  final String quota;
+  final int scheduleDelay;
   final ValueChanged<String> onModeChanged;
   final ValueChanged<String> onSiteChanged;
+  final ValueChanged<String>? onDateChanged;
+  final ValueChanged<int>? onScheduleDelayChanged;
   final VoidCallback onPickFrom;
   final VoidCallback onPickTo;
   final VoidCallback onOpenTrainSearch;
@@ -42,6 +58,23 @@ class JourneyPlannerScreen extends StatelessWidget {
       return;
     }
     onSiteChanged(site);
+  }
+
+  Future<void> _pickDate(BuildContext context) async {
+    final cb = onDateChanged;
+    if (cb == null) return;
+    final now = DateTime.now();
+    final initial = DateTime.tryParse(journeyDate) ?? now;
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial.isBefore(now) ? now : initial,
+      firstDate: now,
+      lastDate: now.add(const Duration(days: 120)),
+    );
+    if (picked == null) return;
+    final iso =
+        '${picked.year.toString().padLeft(4, '0')}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}';
+    cb(iso);
   }
 
   @override
@@ -104,15 +137,52 @@ class JourneyPlannerScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12.0),
-          const Text(
-            'Select station',
-            style: TextStyle(fontSize: 11.0),
+          const Text('Select station', style: TextStyle(fontSize: 11.0)),
+          const Text('Check code', style: TextStyle(fontSize: 11.0)),
+          if (onDateChanged != null) ...<Widget>[
+            const SizedBox(height: 12.0),
+            OutlinedButton.icon(
+              key: const Key('journeyDateBtn'),
+              onPressed: () => _pickDate(context),
+              icon: const Icon(Icons.calendar_today, size: 16.0),
+              label: Text(
+                journeyDate.isEmpty ? 'Select journey date' : journeyDate,
+              ),
+            ),
+          ],
+          const SizedBox(height: 12.0),
+          Text(
+            trainNumber.isEmpty
+                ? 'Class: $travelClass · Quota: $quota'
+                : 'Train: $trainNumber · $travelClass · $quota',
+            key: const Key('plannerSelectionSummary'),
+            style: const TextStyle(fontSize: 12.0),
           ),
-          const Text(
-            'Check code',
-            style: TextStyle(fontSize: 11.0),
-          ),
-          const SizedBox(height: 24.0),
+          if (onScheduleDelayChanged != null) ...<Widget>[
+            const SizedBox(height: 8.0),
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    'Timing offset (sd): ${scheduleDelay}s',
+                    key: const Key('scheduleDelayText'),
+                    style: const TextStyle(fontSize: 11.0),
+                  ),
+                ),
+                IconButton(
+                  key: const Key('sdDecBtn'),
+                  icon: const Icon(Icons.remove),
+                  onPressed: () => onScheduleDelayChanged!(scheduleDelay - 1),
+                ),
+                IconButton(
+                  key: const Key('sdIncBtn'),
+                  icon: const Icon(Icons.add),
+                  onPressed: () => onScheduleDelayChanged!(scheduleDelay + 1),
+                ),
+              ],
+            ),
+          ],
+          const SizedBox(height: 12.0),
           ElevatedButton(
             onPressed: onOpenTrainSearch,
             child: const Text('Train number or name'),

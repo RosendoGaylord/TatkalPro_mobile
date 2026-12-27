@@ -1,0 +1,39 @@
+{
+  "i3_case_29": {
+    "caller": "PaymentKeepAlive.smali line 285 (postDelayed 720000 ms / 0xafc80)",
+    "behavior": "calls ((PaymentKeepAlive) this.i).stopSelf()",
+    "note": "Matches 12-minute foreground service timeout safety net"
+  },
+  "p11_worker_cases": {
+    "0": "background NTES (q11.e) -> posts case 4 (success) or case 5 (error 'ntes')",
+    "1": "background PNR (q11.f) -> posts case 2 (success) or case 3 (error 'pnr')",
+    "2": "main thread result.c(pnrJson)",
+    "3": "main thread result.b('pnr', msg, null)",
+    "4": "main thread result.c(ntesJson)",
+    "5": "main thread result.b('ntes', msg, null)"
+  },
+  "nv0_l_railhelper_methods": [
+    "status",
+    "openSettings",
+    "openAppInfo",
+    "open",
+    "start",
+    "stop",
+    "save",
+    "share",
+    "paytmInstalled",
+    "paytmStart",
+    "paytmState",
+    "paytmStop",
+    "paytmShare"
+  ],
+  "generated_plugin_registrant": [
+    "flutter_secure_storage",
+    "jni",
+    "jni_flutter",
+    "package_info_plus",
+    "shared_preferences_android",
+    "url_launcher_android",
+    "webview_flutter_android"
+  ]
+}

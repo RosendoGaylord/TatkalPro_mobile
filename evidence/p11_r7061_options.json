@@ -1,0 +1,36 @@
+{
+  "source_region": "R7061",
+  "gender": {
+    "pool_id": 12892,
+    "object_id": 40086,
+    "values": [
+      "M",
+      "F",
+      "T"
+    ]
+  },
+  "berth": {
+    "pool_id": 12896,
+    "object_id": 40084,
+    "values": [
+      "LB",
+      "MB",
+      "UB",
+      "SL",
+      "SU",
+      "NO"
+    ]
+  },
+  "catering": {
+    "pool_id": 12900,
+    "object_id": 40083,
+    "values": [
+      "Veg",
+      "Non-Veg",
+      "Jain Meal",
+      "Veg (Diabetic)",
+      "Non Veg (Diabetic)",
+      "No meal"
+    ]
+  }
+}

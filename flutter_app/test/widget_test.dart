@@ -303,7 +303,7 @@ void main() {
     await tester.tap(find.byKey(const Key('paxSubmitBtn')));
     await tester.pumpAndSettle();
     expect(find.text('Sample One'), findsOneWidget);
-    expect(find.text('Age 29 · M · LB'), findsOneWidget);
+    expect(find.text('Age 29 · M · LB · Veg'), findsOneWidget);
 
     // Edit existing passenger
     await tester.tap(find.byKey(const Key('paxRow_0')));
@@ -314,7 +314,7 @@ void main() {
     await tester.tap(find.byKey(const Key('paxSubmitBtn')));
     await tester.pumpAndSettle();
     expect(find.text('Sample Two'), findsOneWidget);
-    expect(find.text('Age 34 · M · LB'), findsOneWidget);
+    expect(find.text('Age 34 · M · LB · Veg'), findsOneWidget);
 
     // Back to Home -> readiness card shows '1 passenger'
     await tester.pageBack();

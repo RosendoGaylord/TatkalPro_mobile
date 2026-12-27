@@ -1,7 +1,13 @@
 // Reconstructed executable Flutter representation of `bHg` R7061 & R7063.
+// P11 update: uses EXACT `R7061` dropdown lists from `libapp.so`:
+// - Gender (3): M, F, T
+// - Berth (6): LB, MB, UB, SL, SU, NO
+// - Catering (6): Veg, Non-Veg, Jain Meal, Veg (Diabetic), Non Veg (Diabetic), No meal
 // Supports both Add and Edit modes (`initialPassenger`).
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
+import '../domain/recovered_models.dart';
 
 class RecoveredPassenger {
   const RecoveredPassenger({
@@ -42,9 +48,16 @@ class _PassengerFormScreenState extends State<PassengerFormScreen> {
   late final TextEditingController _ageCtrl = TextEditingController(
     text: widget.initialPassenger != null ? '${widget.initialPassenger!.age}' : '',
   );
-  late String _gender = widget.initialPassenger?.gender ?? 'M';
-  late String _berth = widget.initialPassenger?.berth ?? 'LB';
-  late String _catering = widget.initialPassenger?.catering ?? 'V';
+  late String _gender = PassengerFormOptions.genderCodes
+          .contains(widget.initialPassenger?.gender)
+      ? widget.initialPassenger!.gender
+      : 'M';
+  late String _berth = PassengerFormOptions.normalizeBerth(
+    widget.initialPassenger?.berth ?? 'LB',
+  );
+  late String _catering = PassengerFormOptions.normalizeCatering(
+    widget.initialPassenger?.catering ?? 'Veg',
+  );
   String? _error;
 
   @override
@@ -107,6 +120,7 @@ class _PassengerFormScreenState extends State<PassengerFormScreen> {
           ),
           const SizedBox(height: 12.0),
           DropdownButtonFormField<String>(
+            key: const Key('paxGenderDropdown'),
             initialValue: _gender,
             decoration: const InputDecoration(labelText: 'Gender'),
             items: const <DropdownMenuItem<String>>[
@@ -118,24 +132,23 @@ class _PassengerFormScreenState extends State<PassengerFormScreen> {
           ),
           const SizedBox(height: 12.0),
           DropdownButtonFormField<String>(
+            key: const Key('paxBerthDropdown'),
             initialValue: _berth,
             decoration: const InputDecoration(labelText: 'Berth'),
-            items: const <DropdownMenuItem<String>>[
-              DropdownMenuItem(value: 'LB', child: Text('LB')),
-              DropdownMenuItem(value: 'MB', child: Text('MB')),
-              DropdownMenuItem(value: 'UB', child: Text('UB')),
-            ],
+            items: PassengerFormOptions.berthCodes
+                .map((b) => DropdownMenuItem(value: b, child: Text(b)))
+                .toList(),
             onChanged: (v) => setState(() => _berth = v ?? 'LB'),
           ),
           const SizedBox(height: 12.0),
           DropdownButtonFormField<String>(
+            key: const Key('paxCateringDropdown'),
             initialValue: _catering,
             decoration: const InputDecoration(labelText: 'Catering'),
-            items: const <DropdownMenuItem<String>>[
-              DropdownMenuItem(value: 'V', child: Text('V')),
-              DropdownMenuItem(value: 'N', child: Text('N')),
-            ],
-            onChanged: (v) => setState(() => _catering = v ?? 'V'),
+            items: PassengerFormOptions.cateringOptions
+                .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                .toList(),
+            onChanged: (v) => setState(() => _catering = v ?? 'Veg'),
           ),
           if (_error != null) ...<Widget>[
             const SizedBox(height: 12.0),
