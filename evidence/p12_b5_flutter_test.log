@@ -1,0 +1,70 @@
+00:00 +0: loading /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b4_extended_test.dart
+00:00 +0: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b4_extended_test.dart: P12-B4-Ext: Narrow screen (320x640), 1.8x scaling, long wrapped text, zero passengers
+00:00 +1: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b4_extended_test.dart: P12-B4-Ext: Narrow screen (320x640), 1.8x scaling, long wrapped text, zero passengers
+00:00 +2: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b4_extended_test.dart: P12-B4-Ext: Narrow screen (320x640), 1.8x scaling, long wrapped text, zero passengers
+00:00 +3: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b4_extended_test.dart: P12-B4-Ext: Narrow screen (320x640), 1.8x scaling, long wrapped text, zero passengers
+00:00 +4: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b4_extended_test.dart: P12-B4-Ext: Detail route leaves SharedPreferences unchanged and preserves B3 stats & rounding
+00:01 +5: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/history_detail_test.dart: B4 duplicate routes select exact index and back preserves stats
+00:01 +6: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/history_detail_test.dart: B4 duplicate routes select exact index and back preserves stats
+00:02 +7: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/history_widget_test.dart: Malformed batch is isolated
+00:02 +8: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/history_detail_test.dart: B4 trip fields and count without private identifiers
+00:02 +9: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/history_widget_test.dart: Retry after failed local read
+00:02 +10: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/history_widget_test.dart: Retry after failed local read
+00:02 +11: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/history_detail_test.dart: B4 refund text stays verbatim
+00:02 +12: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/history_widget_test.dart: Saved rows preserve duplicates and leading zeros, hide identifiers
+00:05 +13: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_1_persistence_test.dart: P11.1 Step 2-4: Adapted Helium probe — md/mo, pm, ui, unknown keys, and passenger extras preserved on targeted edits
+00:05 +14: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_1_persistence_test.dart: P11.1 Step 5a: Valid legacy cfg migrates only after verified read-back; tp_license_v1 untouched
+00:05 +15: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_1_persistence_test.dart: P11.1 Step 5b: Invalid legacy JSON is NOT migrated and NOT deleted
+00:05 +16: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_1_persistence_test.dart: P11.1 Step 5c: Existing valid cfg_secure wins; legacy cfg deleted cleanly
+00:05 +17: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_1_persistence_test.dart: P11.1 Step 5d: Corrupt cfg_secure with valid legacy cfg NEVER deletes legacy cfg and blocks destructive writes
+00:05 +18: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_1_persistence_test.dart: P11.1 Step 5e: Simulated secure read failure blocks overwriting existing data
+00:05 +19: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_1_persistence_test.dart: P11.1 Step 5f: Simulated secure write failure during migration preserves legacy cfg
+00:05 +20: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_1_persistence_test.dart: P11.1 Step 5g: Migration read-back verification mismatch preserves legacy cfg
+00:05 +21: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_1_persistence_test.dart: P11.1 Step 5h: Repeated initFromDevice and rapid consecutive edits stay consistent across restart
+00:06 +22: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_integrity_test.dart: P12 hidden first passenger then edit
+00:06 +23: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_integrity_test.dart: P12 hidden first passenger then remove
+00:06 +24: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_integrity_test.dart: P12 hidden first passenger then save
+00:06 +25: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_integrity_test.dart: P12 valid JSON, wrong field type in cfg_secure
+00:06 +26: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_integrity_test.dart: P12 valid JSON, wrong field type in cfg
+00:06 +27: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_integrity_test.dart: P12 control valid migration, independent md/mo, station restart
+00:06 +28: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_extended_test.dart: P12-Ext: Hidden middle + multiple hidden rows + duplicate names with different metadata
+00:06 +29: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_extended_test.dart: P12-Ext: Consecutive removals with hidden rows preserve hidden records without drift
+00:06 +30: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_extended_test.dart: P12-Ext: Six-passenger limit preserves overflow record without index drift on remove
+00:06 +31: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_extended_test.dart: P12-Ext: Wrong JSON field types (um, pax, row.name, row.berth) lock writes & keep both copies
+00:06 +32: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_extended_test.dart: P12-Ext: Mapping drift validates BEFORE mutating UI passenger list
+00:06 +33: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_extended_test.dart: P12-Ext: Migration & read/write failures never delete legacy cfg or license
+00:06 +34: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b5_gecko_extended_test.dart: P12-B5-Ext: Session replacement creates new viewId/sid and disposes only stale view
+00:06 +35: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b5_gecko_extended_test.dart: P12-B5-Ext: Session replacement creates new viewId/sid and disposes only stale view
+00:06 +36: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b5_gecko_extended_test.dart: P12-B5-Ext: Session replacement creates new viewId/sid and disposes only stale view
+00:06 +37: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b5_gecko_extended_test.dart: P12-B5-Ext: Session replacement creates new viewId/sid and disposes only stale view
+00:06 +38: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/history_stats_test.dart: Summary leaves duplicate rows intact without exposing identifiers
+00:07 +39: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B1: Async device persistence, legacy cfg migration, and tp_license_v1 untouched
+00:07 +40: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B1: Max 6 passengers enforcement, removePassenger & JS serializer
+00:07 +41: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B2: CatalogLoader verifies locally staged real APK assets when present
+00:07 +42: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: Domain helpers (PnrRules, UpiAmountParser, NativeChannelContracts)
+00:08 +43: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: LiveSeatsSummarySheet uses exact binary-recovered R8853 ARGB colors
+00:08 +44: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: LiveSeatsSummarySheet uses exact binary-recovered R8853 ARGB colors
+00:08 +45: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: LiveSeatsSummarySheet uses exact binary-recovered R8853 ARGB colors
+00:08 +46: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: HomeScreen renders 8 destinations and readiness states
+00:09 +47: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: PassengerFormScreen exposes all 6 R7061 berths & 6 catering options
+00:09 +48: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: JourneyPlannerScreen handles mode, RailOne notice, and stations
+00:09 +49: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: PassengersScreen delete button and max-6 notice
+00:09 +50: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: PassengerFormScreen enforces R7061 filter and R7063 validation
+00:09 +51: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: PassengerFormScreen enforces R7061 filter and R7063 validation
+00:09 +52: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: CancelPnrScreen supports partial & all selection confirmation
+00:09 +53: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: TrainSearchScreen validates 5-digit number and shows 13 coaches
+00:10 +54: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: Payment, Licence, Help, Update screens & Home integration
+00:10 +55: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: Payment, Licence, Help, Update screens & Home integration
+00:10 +56: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p11_test.dart: P11-B3: Payment, Licence, Help, Update screens & Home integration
+00:10 +57: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: Integration: pushed JourneyPlannerScreen immediately updates after station & train selection
+00:11 +58: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/widget_test.dart: Integration: Passenger add, edit, persist & Home readiness update
+00:11 +59: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b2_integration_test.dart: P12-B2 Integration: Home -> My bookings -> Local bookings with mocked SharedPreferences, no writes, no PII, preserves existing controls
+00:11 +60: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b2_integration_test.dart: P12-B2 Integration: Home -> My bookings -> Local bookings with mocked SharedPreferences, no writes, no PII, preserves existing controls
+00:12 +61: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b2_integration_test.dart: P12-B2 Integration: Home -> My bookings handles empty mocked SharedPreferences without creating keys
+00:12 +62: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b2_integration_test.dart: P12-B2 Integration: Home -> My bookings handles empty mocked SharedPreferences without creating keys
+00:12 +63: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b2_integration_test.dart: P12-B2 Integration: Home -> My bookings handles empty mocked SharedPreferences without creating keys
+00:12 +64: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b2_integration_test.dart: P12-B2 Integration: Home -> My bookings handles empty mocked SharedPreferences without creating keys
+00:12 +65: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b3_extended_test.dart: P12-B3-Ext: Large 500-record collection computes exact stats & scrolls lazily
+00:12 +66: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b3_extended_test.dart: P12-B3-Ext: Large 500-record collection computes exact stats & scrolls lazily
+00:14 +67: /home/antigravity/tatkalpro-recovery/repo/flutter_app/test/p12_b3_extended_test.dart: P12-B3-Ext: Narrow screen (320x640), 1.8x text scaling, no overflow, Retry intact, no SharedPreferences mutation
+00:14 +68: All tests passed!
