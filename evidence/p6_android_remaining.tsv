@@ -1,0 +1,11 @@
+channel_or_class	dex_ref	smali_lines	recovered_subset	remaining_unrecovered	status
+tatkalpro/device	dm0.l (selector 0)	1503	imageAction (share/save), keepScreenOn flag 128	launchIntent (upi/BROWSABLE/Pay with/fallback), error paths	Partial
+tatkalpro/native_tap	dm0.l (selector 1)	1503	paymentDone trace in Dart replay	tap (x, y) native dispatch	Unrecovered
+tatkalpro/rail	yv0.l (selector 5)	1176	pnr & ntes executor dispatch (ChannelHandlers.rail)	p11 worker implementation internals & network transport	Partial
+tatkalpro/railhelper	nv0.l (selector 27)	5501	None (inventory only)	start, stop, status, share, save, open, openSettings, openAppInfo, mask, record, paytmStart/Stop/State/Share/Installed	Unrecovered
+tatkalpro/gecko	nq.l (0x1b/0x1c/0x1d)	1205	All 8 methods + extension ready/failed consumers	None in nq.l geckoview/gecko switch	Verified (322 diff trace lines)
+tatkalpro/geckoview	e60, l60, u60, v60, c60-k60	931+	Factory, PlatformView, Holder, Lifecycle, delegates	None in core lifecycle	Verified (322 diff trace lines)
+PromptDelegate	t60, m60-s60	756+	Alert, BeforeUnload, Button, Choice (single/multi), Text	None in t60 dialog delegation	Verified (99 diff trace lines)
+RailHelperService	com.jpttechnologies.tatkalpro.RailHelperService	2391	b(String) redact & d(CharSequence) package check (RailText.java)	a, c, e, f, g, h, i (accessibility node walk), onAccessibilityEvent, onServiceConnected, onUnbind	Partial
+PaymentKeepAlive	com.jpttechnologies.tatkalpro.PaymentKeepAlive + i3.smali	2349 (i3)	Foreground start, 720s timer, destroy callback (b60)	i3.smali timeout switch (0..29)	Partial
+MainActivity	com.jpttechnologies.tatkalpro.MainActivity	322	m(View) GeckoView DFS, n(String,byte[]) QR cache & share	Channel wiring lives in u00.smali	Partial

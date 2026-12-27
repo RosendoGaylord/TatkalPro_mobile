@@ -1,0 +1,53 @@
+category	identifier	class_count	status	notes
+summary	dart_sdk	1181	classified	From p1/dart/classes.json (total=4249); obfuscated Flutter/package code shares obfuscated_short_lib bucket
+summary	flutter_framework_named	13	classified	From p1/dart/classes.json (total=4249); obfuscated Flutter/package code shares obfuscated_short_lib bucket
+summary	third_party_named	2	classified	From p1/dart/classes.json (total=4249); obfuscated Flutter/package code shares obfuscated_short_lib bucket
+summary	vm_internal	43	classified	From p1/dart/classes.json (total=4249); obfuscated Flutter/package code shares obfuscated_short_lib bucket
+summary	obfuscated_short_lib	3010	classified	From p1/dart/classes.json (total=4249); obfuscated Flutter/package code shares obfuscated_short_lib bucket
+app_component	Catalog loading & parsing (stations/trains)	P1	verified_offline	source/lib/recovered.dart; 8989 stations & 6176 trains
+app_component	Local passenger/history/seat-board models	P2	verified_offline	source/lib/local_models.dart; 38 fields, 434 ARM64 comparisons
+app_component	Mobile settings & legacy migration	P3	verified_offline	source/lib/settings.dart; 23 serialized keys
+app_component	Rail data parsers (train run/stops/instances/PNR/dates)	P3	verified_offline	source/lib/rail_data.dart; 486 ARM64 comparisons
+app_component	Platform message replay (rail/device/native_tap)	P5	partial	source/lib/platform_replay.dart; 378 Dart pairs, 334 bridge cases
+app_component	Screen-state flag fragment	P5	inferred_fragment	Enclosing widget/callback unresolved
+app_component	GeckoView transport client (R16319)	P6-B1	verified_offline	source/lib/gecko_bridge.dart; 31 checks, cid 667/685/686
+app_component	GeckoView controller, events & view callbacks (20 regions)	P6-B2/B3	verified_offline	source/lib/gecko_controller.dart; 522 scenarios/1974 steps + async R17470
+app_component	NavigationDecision & ViewHitTestBehavior enums (TTg/yIg)	P6-B3	verified_offline	PP[11071]=navigate, PP[11072]=prevent, PP[13322]=opaque, PP[20915]=transparent
+app_component	GeckoView surface closure R11227 (uJ@xLg / R3714)	P6-B3	static_only	84B closure allocating cid 1678 with named args NEb/OEb
+app_component	GeckoView Android lifecycle (13 DEX classes)	P6-B1	verified_jvm	4 Java files; 322 diff trace lines + 206 supplement JVM traces
+app_component	GeckoView PromptDelegate (8 DEX classes)	P6-B3	verified_jvm	GeckoPromptDelegate.java; 99 diff trace lines
+app_component	UI screens, routes, login/booking/wallet widgets	P7	unrecovered	Strings indexed (e.g. IRCTC/PNR/SEATS PAGE); widget trees pending
+app_component	State management & navigation controller	P7	unrecovered	Requires tracing remaining obfuscated_short_lib clusters
+app_component	Local secure storage & persistence backend	P7	unrecovered	Simulated in memory only in P3
+app_component	Bundled WebExtension (assets/tpext/*.js)	P0/P1	extracted_only	4 files extracted byte-for-byte; integration unverified
+app_component	Flutter/Gradle project, pubspec, signing key, server source	P7+	out_of_scope	Cannot be recovered from release APK alone
+short_lib	SPg	61	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	nIg	52	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	nVg	44	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	fHg	42	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	IIg	39	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	hIg	31	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	dRg	29	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	WIg	27	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	CIg	26	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	ZIg	24	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	OIg	23	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	LHg	23	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	OHg	23	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	QIg	22	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	DHg	21	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	HOg	21	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	QHg	21	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	WHg	20	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	aIg	20	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	oJg	19	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	UOg	19	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	cHg	19	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	wHg	19	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	BHg	18	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	oPg	16	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	qHg	16	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	UHg	16	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	jNg	15	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	SHg	15	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes
+short_lib	bTg	14	unclassified	Contains app, obfuscated Flutter, or obfuscated package classes

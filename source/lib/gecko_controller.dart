@@ -27,6 +27,24 @@ import 'gecko_bridge.dart';
 typedef GeckoTraceLog = List<List<Object?>>;
 typedef GeckoIncomingHandler = bool? Function(String method, Map? arguments);
 
+/// Decoded from libapp.so cid 3802 (vxa@TTg), extends _Enum@0150898.
+/// PP[11071] (O[43528] -> S[5136]) = navigate; PP[11072] (O[43529] -> S[4711]) = prevent.
+enum NavigationDecision { navigate, prevent }
+
+/// Decoded from libapp.so cid 3890 (kaa@yIg), extends _Enum@0150898.
+/// PP[13322] (O[43783] -> S[2221]) = opaque; PP[20915] (O[43784] -> S[5853]) = transparent.
+enum ViewHitTestBehavior { opaque, transparent }
+
+/// Decoded from libapp.so cid 313 (wxa@TTg), passed to navRequest listeners in R17470.
+class NavigationRequestEvent {
+  const NavigationRequestEvent(this.url);
+  final String url;
+}
+
+typedef GeckoNavListener = Future<NavigationDecision> Function(
+  NavigationRequestEvent request,
+);
+
 /// Reconstructed from R8841 + R17470.
 /// Maintains active sessions, monotonically increasing session IDs, and
 /// idempotent platform-channel handler installation.
@@ -53,9 +71,7 @@ class GeckoEngineRegistry {
     trace.add(['handler', channel, 17470]);
   }
 
-  /// R17470 (0x64ad80..0x64b4dc): routes incoming Android events to the
-  /// target session. Listener presence and decision comparison (PP[11071])
-  /// are supplied by the caller/fixture until full widget state is recovered.
+  /// R17470 (0x64ad80..0x64b4dc): synchronous replay form matching P6 supplement fixtures.
   bool? incoming(
     String method,
     Map? arguments, {
@@ -83,6 +99,40 @@ class GeckoEngineRegistry {
         if (!listen) return true;
         trace.add(['event', method, read('url')]);
         return matchesDecision;
+    }
+    return null;
+  }
+
+  /// R17470 (0x64ad80..0x64b4dc): verified async form matching _InitAsync (0x66fff0)
+  /// and _await (0x670018) on the navRequest listener result compared by identity
+  /// against PP[11071] (NavigationDecision.navigate).
+  Future<bool?> incomingAsync(
+    String method,
+    Map? arguments, {
+    void Function(String event, String value)? onEvent,
+    GeckoNavListener? onNavRequest,
+  }) async {
+    final data = arguments ?? const {};
+    final id = (data['sid'] as int?) ?? -1;
+    final session = sessions[id];
+    if (session == null) {
+      return method == 'navRequest' ? false : null;
+    }
+    String read(String key) => data[key] as String? ?? '';
+    switch (method) {
+      case 'pageStarted':
+      case 'pageFinished':
+        onEvent?.call(method, read('url'));
+      case 'channel':
+        if (session.channels.contains(read('ch'))) {
+          onEvent?.call(method, read('msg'));
+        }
+      case 'console':
+        onEvent?.call(method, read('msg'));
+      case 'navRequest':
+        if (onNavRequest == null) return true;
+        final decision = await onNavRequest(NavigationRequestEvent(read('url')));
+        return identical(decision, NavigationDecision.navigate);
     }
     return null;
   }

@@ -1,0 +1,16 @@
+=== P6 BATCH 3 PUBLIC VERIFICATION LOG ===
+Dart SDK version: 3.14.3 (stable) (Tue Dec 8 00:01:08 2026 -0800) on "linux_x64"
+Analyzing lib, test...
+No issues found!
+Pool values compared: 74
+Offline checks: 115 passed. Total: 189.
+ARM64 comparisons passed: 434
+Additional local checks passed: 83
+P3 ARM64 comparisons passed: 486
+P3 additional local checks passed: 50
+PASS 378 message and result pairs
+PASS 31 P6 Dart GeckoBridge checks
+PASS 522 integrated P6 Batch 2 scenarios (429 Gecko, 93 fallback), 1974 steps (516 incoming), 1158 outgoing calls, 42 view descriptors, dispose-guard + raw-transport + R6259 checks OK
+PASS 17 P6 Batch 3 enum & R17470 async checks
+Generated: /tmp/tmp.bUxb53Cot9/p6_b3
+PASS 17 P6 Batch 3 enum & R17470 async checks
