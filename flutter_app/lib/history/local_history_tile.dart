@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'local_history.dart';
+import 'history_stats.dart';
 
 class LocalHistoryTile extends StatefulWidget {
   const LocalHistoryTile({super.key, this.reader});
@@ -49,26 +50,45 @@ class _LocalHistoryTileState extends State<LocalHistoryTile> {
         title: Text('Local bookings (${result.rows.length})'),
         onTap: () => Navigator.of(ctx).push(
           MaterialPageRoute<void>(
-            builder: (_) => Scaffold(
-              appBar: AppBar(title: const Text('Saved bookings')),
-              body: ListView.builder(
-                itemCount: result.rows.length,
-                itemBuilder: (_, i) {
-                  final r = result.rows[i];
-                  return ListTile(
-                    title: Text('${r.from} → ${r.to}'),
-                    subtitle: Text(
-                      [
-                        r.train,
-                        r.travelDate,
-                        r.travelClass,
-                        r.status,
-                      ].where((x) => x.isNotEmpty).join(' · '),
-                    ),
-                  );
-                },
-              ),
-            ),
+            builder: (_) {
+              final stats = HistoryStats.fromRows(result.rows, DateTime.now());
+              return Scaffold(
+                appBar: AppBar(title: const Text('Saved bookings')),
+                body: ListView.builder(
+                  itemCount: result.rows.length + 1,
+                  itemBuilder: (_, i) {
+                    if (i == 0) {
+                      return Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Wrap(
+                          spacing: 16,
+                          runSpacing: 8,
+                          children: [
+                            Text('Total ${stats.total}'),
+                            Text('Successful ${stats.successful}'),
+                            Text('Failed ${stats.failed}'),
+                            Text('Success Rate ${stats.displayPercent}%'),
+                            Text('This Month ${stats.thisMonth}'),
+                          ],
+                        ),
+                      );
+                    }
+                    final r = result.rows[i - 1];
+                    return ListTile(
+                      title: Text('${r.from} → ${r.to}'),
+                      subtitle: Text(
+                        [
+                          r.train,
+                          r.travelDate,
+                          r.travelClass,
+                          r.status,
+                        ].where((x) => x.isNotEmpty).join(' · '),
+                      ),
+                    );
+                  },
+                ),
+              );
+            },
           ),
         ),
       );
