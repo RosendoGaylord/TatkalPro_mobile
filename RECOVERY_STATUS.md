@@ -1,32 +1,24 @@
 # TatkalPro Mobile v1.0.25 recovery
 
-**P5 · 27 December 2026 · Partial source recovery**
+**P6 · 27 December 2026 · Partial source recovery**
 
-[New Dart source](source/lib/platform_replay.dart) · [Android handlers](source/android/com/jpttechnologies/tatkalpro/ChannelHandlers.java) · [Verification](RECOVERY_TESTING.md) · [P4 report](P4_BASELINE.md) · [P3 report](P3_BASELINE.md)
+[P6 baseline](P6_BASELINE.md) · [P6 testing](P6_TESTING.md) · [GeckoView Java](source/android/com/jpttechnologies/tatkalpro/GeckoLifecycle.java) · [GeckoView Dart](source/lib/gecko_bridge.dart) · [P5 Dart](source/lib/platform_replay.dart) · [Android handlers](source/android/com/jpttechnologies/tatkalpro/ChannelHandlers.java) · [Verification](RECOVERY_TESTING.md)
 
-The recovery now contains **90 reconstructed Dart routines and nine separate fragments**. P5 adds nine routines and a screen-state fragment. The Android work adds one rail dispatcher and two branches extracted from another method. The remaining Flutter screens, state, plugins and build configuration still prevent a full source build. The original APK, release and main branch remain unchanged. No original feature has been removed or disabled.
+The recovery now contains **90 P1–P5 reconstructed Dart routines + 9 fragments**, **4 P6 Dart GeckoView regions** (2 implemented classes + 1 static handler note), **4 P4/P5 Android Java files + isolated RailText**, and **4 new P6 GeckoView Java files** verified against **13 SHA-256-checked original DEX classes**. The remaining Flutter screens, widget trees, `PromptDelegate` (`t60`), remaining Android handlers, and full build configuration remain open. The original APK, `main` branch, and releases remain unchanged. No original feature has been removed, disabled, or replaced.
 
-## What the release does
+## Recovery Summary by Phase
 
-| Area | Recovered behavior | Remaining limits |
-|---|---|---|
-| Train running data | The request carries the train number followed by the start date. A nonempty STNS list selects the existing TrainRun decoder. Otherwise a trimmed alert is preferred over the generated error. | The offline replay injects replies. Live service behavior and timing have not been tested. |
-| Train instances | The app filters non-map entries from vInstanceList. A list, even an empty one, takes precedence over an alert. Without a list, a nonempty alert becomes an error. | No schedule or external train data is included. |
-| PNR | A blank reply, a decoded non-map and an error with no passenger list follow distinct paths. An error message alone does not block decoding when passengerList is non-null. | Invalid JSON and all possible exception types have not been verified for PNR. Use synthetic records only. |
-| Image save and share | The Android branch defaults to TatkalPro_QR.png and share. A save request below API 29 uses the share handler. API 29 and later use Pictures/TatkalPro. Null image, URI and stream have separate errors. | Tested with fake Android storage and in-memory byte arrays. No device gallery was touched. |
-| Screen state | The Dart flag is true when the first observed field is non-null, otherwise it follows the second field. Android adds or clears flag 128 and replies true in both cases. | The enclosing widget and callback are unresolved. This is counted as a fragment. |
-| Other messages | The local Dart replay records the outgoing payment completion, launch and installation messages and reconstructs return handling. | No payments, device actions, package installation or external requests occur during tests. |
+| Phase | Highlights | Verified Evidence |
+| :--- | :--- | :--- |
+| **P0** | Original APK (`103,904,589` B, SHA-256 `4c8de255...34de`), manifest, resources, DEX (`d12716ad...b035`), native libs (`libapp.so`, `libflutter.so`), assets | Re-verified APK & `classes.dex` digests; Dart `3.14.3` snapshot hash `6b959e9909a17b8e29b0663a6d99e646` matched |
+| **P1–P3** | 81 Dart routines + 8 fragments: catalog, local models, settings, rail data parsers | `8,538` pool values, `115` P1 checks, `434+83` P2 checks, `486+50` P3 checks (reproduced) |
+| **P4** | `MainActivity`, `PaymentKeepAlive`, `b60`, `RailText` | `750+80+5` text checks, `119` simulated traces, `12` session traces (reproduced) |
+| **P5** | 90 Dart routines + 9 fragments; `ChannelHandlers` (`rail`, `screen`, `image`); 5 channels + 1 view | `378` Dart replay pairs (VM + exe), `142` JVM traces, `334` Dart→Java bridge cases, `15,708` archive checksums (reproduced) |
+| **P6 (Batch 1)** | `GeckoViewFactory` (`e60`), `GeckoPlatformView` (`l60`), `GeckoSessionHolder` (`u60`), `GeckoLifecycle` (`v60`, `c60`–`k60`, `nq`); Dart `gecko_bridge.dart` (`R16319`, `R11217`, `R11222`) | 4 Java files compiled against APK API projection; **322 identical GeckoView JVM trace lines (0 diff)**; **31 Dart VM & compiled-exe checks** |
 
-## Evidence
+## Honest Boundaries & Unresolved Work
 
-- [Channel inventory](evidence/p5_channels.tsv) identifies five channel objects plus a separate GeckoView registration. The native handler names are obfuscated. A reference in the inventory does not imply a completed implementation.
-- [Routine ledger](evidence/p5_routines.tsv) links each addition to a byte range and hash. [P5 probe results](evidence/p5_probes.json) cover 991 distinct instruction addresses in the ten new ranges and 2,664 across all 17 exercised ranges. The latter includes older decoding routines and a list helper.
-- The Dart replay matched **378 request and result pairs**. The Java comparison matched **142 traces**. A third pass fed **334 of those Dart requests** to the corresponding Java handlers and matched both traces. These 334 cases overlap the earlier tests.
-- [Java diagnostics](evidence/p5_java.json) cover 3,689 Java paths from each of two secondary decompilers. Both produced files for all 294 previously flagged paths. On 92 paths both tools still report selected warning or failure markers. The other 202 require manual review too. Files may combine several classes or omit code.
-- P1–P5 now cover 1,298 ARM64-derived comparisons and 248 other Dart checks. P4 and P5 also tested selected JVM behavior. These counts describe the tests, not overall source completeness.
-
-## Outstanding work
-
-The original Dart names, comments and eliminated source cannot be recovered reliably from the obfuscated release. The 18,767 indexed regions mix app and framework code. There is no defensible percentage for total recovery. The private archive retains the original APK, Smali and unedited Java alternatives. Server source and the original signing key are outside this recovery.
-
-The next work is tracing the remaining state transitions into widgets, connecting platform-view lifecycle callbacks, and verifying the Flutter dependency configuration. An Android build from the recovered source and a device comparison remain necessary.
+- Original Dart identifiers, comments, eliminated code, server-side source, and signing keys cannot be recovered from the release APK.
+- Provisional intermediate P6 numbers mentioned prior to handover (134 GeckoView comparisons, 522 Dart cases / 1,974 steps, 72 session creation comparisons) were absent from the P5 archive and are **not** counted as completed.
+- Next P6/P7 priorities: `t60` (`PromptDelegate`), remaining `tatkalpro/device` / `tatkalpro/native_tap` / `tatkalpro/railhelper` branches, Dart-side GeckoView event receivers (`pageStarted`, `pageFinished`, `console`, `navRequest`, `channel`), Unicorn ARM64 probe for `R16319`, and widget/state reconstruction.
+- No live railway booking, payment, authentication, or licensing services were contacted. No APK or release was published.

@@ -1,0 +1,5 @@
+region	start	end_exclusive	bytes	sha256	alias	pool_refs	verification
+R8841	0x46a48c	0x46a504	120	a22cfb226e0942931b9fe2c02215036d3035f19450ec9afc3398e5d66662cbdb	registerGeckoHandler	PP[10285] (MethodChannel tatkalpro/gecko)	Static ARM64 disassembly (flag-guarded setMethodCallHandler)
+R11217	0x5193f0	0x5194d0	224	62cf44a93b683d9ae08d1cba557a59895007f57c67a7e30db197cf36b837a8fa	buildGeckoViewDescriptor	PP[13298] (tatkalpro/geckoview)	Static ARM64 disassembly + Dart registry test
+R11222	0x519878	0x51993c	196	1003af2e20a42aec76fbcefdfc024bc62e46e28b4e2e41e5edb449d97042da8d	registerGeckoViewController	PP[13298] (tatkalpro/geckoview)	Static ARM64 disassembly + Dart registry test
+R16319	0x61c67c	0x61c860	484	aa7f58a46a08e2215ef5246de6dfb64bcfc4f936c31d35b072caf1529163f825	GeckoSessionClient.call	PP[10283,10284,10285,10286,10287], cid 685/686	Static ARM64 disassembly + 31 Dart VM & native checks
