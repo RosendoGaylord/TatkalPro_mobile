@@ -1,0 +1,10 @@
+component	region_or_class	source_layer	batch1_74be599	supplement	batch2_integrated	verification
+Transport client	R16319	Dart	GeckoSessionClient.call (31 checks)	BrowserSession.message (429 Gecko rows)	Preserved intact in gecko_bridge.dart	ARM64 probe (113 PCs) + 31 transport checks + 429 rows
+Dispose guard & registry	R17532	Dart	Omitted (2nd call forwarded in 42 rows)	BrowserSession.dispose (1 call)	GeckoBrowserSession.dispose in gecko_controller.dart	ARM64 probe (50 PCs) + 522 scenarios (0 diff)
+Send-only eval	R16793	Dart	Omitted want=false in 51 rows	Explicit want=false	GeckoBrowserSession.sendOnly in gecko_controller.dart	ARM64 probe (47 PCs) + 522 scenarios (0 diff)
+Eval result coercion	R16595, R6259	Dart	Raw string in 36 differing rows	Coerced bool/num/empty/raw	GeckoBrowserSession.readResult + asNumber	ARM64 probe (96+18 PCs) + 522 scenarios (0 diff)
+Session creation & bind	R8840, R8841	Dart	Static note for R8841 only	Full BrowserSession & bind	GeckoBrowserSession.create + GeckoEngineRegistry.bind	ARM64 probe (77+28 PCs) + 522 scenarios (0 diff)
+Incoming event routing	R17470	Dart	Not yet recovered	516 incoming steps	GeckoEngineRegistry.incoming	ARM64 probe (460 PCs) + 516 incoming steps (0 diff)
+View callbacks & focus	R11217, R11221-23, R11225-26, R5759	Dart	Registry descriptor only	Full attach/focus/surface	GeckoViewController in gecko_controller.dart	ARM64 probe (54+102+44+66+21+50+17 PCs) + 42 descriptors
+GeckoView Android factory/view/holder/lifecycle	e60, l60, u60, v60, c60-k60, nq	Android	4 Java files (13 classes, 322 trace lines)	5 Java files (206 JVM traces, 429 bridge rows)	Batch 1 superset preserved; cross-verified against supplement	322 diff-trace lines + 206 JVM traces + 429 bridge rows
+PromptDelegate	t60, m60-s60	Android	Not yet recovered	Not included	GeckoPromptDelegate.java	Compiled vs APK API projection (UI runtime untested)

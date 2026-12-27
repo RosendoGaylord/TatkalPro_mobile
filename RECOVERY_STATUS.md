@@ -1,24 +1,25 @@
 # TatkalPro Mobile v1.0.25 recovery
 
-**P6 · 27 December 2026 · Partial source recovery**
+**P6 Batch 2 · 27 December 2026 · Partial source recovery**
 
-[P6 baseline](P6_BASELINE.md) · [P6 testing](P6_TESTING.md) · [GeckoView Java](source/android/com/jpttechnologies/tatkalpro/GeckoLifecycle.java) · [GeckoView Dart](source/lib/gecko_bridge.dart) · [P5 Dart](source/lib/platform_replay.dart) · [Android handlers](source/android/com/jpttechnologies/tatkalpro/ChannelHandlers.java) · [Verification](RECOVERY_TESTING.md)
+[P6 baseline](P6_BASELINE.md) · [P6 testing](P6_TESTING.md) · [Batch 2 reconciliation](evidence/p6_batch2_reconciliation.tsv) · [GeckoView controller (Dart)](source/lib/gecko_controller.dart) · [GeckoView transport (Dart)](source/lib/gecko_bridge.dart) · [GeckoView lifecycle (Java)](source/android/com/jpttechnologies/tatkalpro/GeckoLifecycle.java) · [PromptDelegate (Java)](source/android/com/jpttechnologies/tatkalpro/GeckoPromptDelegate.java) · [Verification](RECOVERY_TESTING.md)
 
-The recovery now contains **90 P1–P5 reconstructed Dart routines + 9 fragments**, **4 P6 Dart GeckoView regions** (2 implemented classes + 1 static handler note), **4 P4/P5 Android Java files + isolated RailText**, and **4 new P6 GeckoView Java files** verified against **13 SHA-256-checked original DEX classes**. The remaining Flutter screens, widget trees, `PromptDelegate` (`t60`), remaining Android handlers, and full build configuration remain open. The original APK, `main` branch, and releases remain unchanged. No original feature has been removed, disabled, or replaced.
+The recovery preserves all P0–P5 work and P6 Batch 1 (`74be599`), integrates the verified P6 supplement (`20` ARM64 ranges, `1,436` distinct PCs), and adds `GeckoPromptDelegate.java` (`t60` + `m60`–`s60`). The original APK, `main` branch, and releases remain unchanged. No original feature was removed, disabled, or replaced.
 
-## Recovery Summary by Phase
+## Recovery Summary by Phase (Deduplicated)
 
-| Phase | Highlights | Verified Evidence |
+| Phase | Recovered Scope | Verified Evidence |
 | :--- | :--- | :--- |
-| **P0** | Original APK (`103,904,589` B, SHA-256 `4c8de255...34de`), manifest, resources, DEX (`d12716ad...b035`), native libs (`libapp.so`, `libflutter.so`), assets | Re-verified APK & `classes.dex` digests; Dart `3.14.3` snapshot hash `6b959e9909a17b8e29b0663a6d99e646` matched |
-| **P1–P3** | 81 Dart routines + 8 fragments: catalog, local models, settings, rail data parsers | `8,538` pool values, `115` P1 checks, `434+83` P2 checks, `486+50` P3 checks (reproduced) |
-| **P4** | `MainActivity`, `PaymentKeepAlive`, `b60`, `RailText` | `750+80+5` text checks, `119` simulated traces, `12` session traces (reproduced) |
-| **P5** | 90 Dart routines + 9 fragments; `ChannelHandlers` (`rail`, `screen`, `image`); 5 channels + 1 view | `378` Dart replay pairs (VM + exe), `142` JVM traces, `334` Dart→Java bridge cases, `15,708` archive checksums (reproduced) |
-| **P6 (Batch 1)** | `GeckoViewFactory` (`e60`), `GeckoPlatformView` (`l60`), `GeckoSessionHolder` (`u60`), `GeckoLifecycle` (`v60`, `c60`–`k60`, `nq`); Dart `gecko_bridge.dart` (`R16319`, `R11217`, `R11222`) | 4 Java files compiled against APK API projection; **322 identical GeckoView JVM trace lines (0 diff)**; **31 Dart VM & compiled-exe checks** |
+| **P0** | Original APK (`103,904,589` B, SHA-256 `4c8de255...34de`), manifest, resources, DEX (`d12716ad...b035`), `libapp.so`, `libflutter.so`, assets | Re-verified APK & `classes.dex` digests; Dart `3.14.3` snapshot hash `6b959e9909a17b8e29b0663a6d99e646` matched |
+| **P1–P3** | `81` Dart routines + `8` fragments (catalog, models, settings, rail data) | `8,538` pool values, `115` P1, `434+83` P2, `486+50` P3 (reproduced) |
+| **P4** | `MainActivity`, `PaymentKeepAlive`, `b60`, `RailText` | `750+80+5` text checks, `119` traces, `12` session traces (reproduced) |
+| **P5** | `90` Dart routines + `9` fragments; `ChannelHandlers`; `5` channels + `1` view | `378` Dart replay pairs, `142` JVM traces, `334` Dart→Java bridge cases, `15,708` archive checksums (reproduced) |
+| **P6 Batch 1** | `GeckoViewFactory` (`e60`), `GeckoPlatformView` (`l60`), `GeckoSessionHolder` (`u60`), `GeckoLifecycle` (`v60`, `c60`–`k60`, `nq`); `gecko_bridge.dart` (`R16319`) | `4` Java files compiled vs APK projection; `13` ref SHA-256 digests; `322` identical JVM trace lines (`0` diff); `31` Dart transport checks (preserved unchanged) |
+| **P6 Batch 2** | `gecko_controller.dart` (`R8840`, `R8841`, `R17470`, `R17532`, `R16318`, `R16579`, `R16595`, `R6259`, `R16793`, `R16794`, `R16801`, `R16803`, `R11217`, `R11221–23`, `R11225–26`, `R5759`); `GeckoPromptDelegate.java` (`t60` + `m60`–`s60`) | Supplement `verify.sh` reproduced (`522` scenarios / `1,974` steps, `206` JVM traces, `429` bridge rows); integrated `p6_batch2.dart` passed `0` diff (VM + exe); `GeckoPromptDelegate.java` compiled vs APK projection (UI runtime untested) |
 
-## Honest Boundaries & Unresolved Work
+## Remaining Work & Honest Boundaries
 
 - Original Dart identifiers, comments, eliminated code, server-side source, and signing keys cannot be recovered from the release APK.
-- Provisional intermediate P6 numbers mentioned prior to handover (134 GeckoView comparisons, 522 Dart cases / 1,974 steps, 72 session creation comparisons) were absent from the P5 archive and are **not** counted as completed.
-- Next P6/P7 priorities: `t60` (`PromptDelegate`), remaining `tatkalpro/device` / `tatkalpro/native_tap` / `tatkalpro/railhelper` branches, Dart-side GeckoView event receivers (`pageStarted`, `pageFinished`, `console`, `navRequest`, `channel`), Unicorn ARM64 probe for `R16319`, and widget/state reconstruction.
-- No live railway booking, payment, authentication, or licensing services were contacted. No APK or release was published.
+- Overlapping test counts across Batch 1 and the supplement are tracked separately in [evidence/p6_batch2_reconciliation.tsv](evidence/p6_batch2_reconciliation.tsv).
+- Next work: `GeckoPromptDelegate` dialog behavioral traces, remaining Android handlers (`tatkalpro/device`, `tatkalpro/native_tap`, `tatkalpro/railhelper`, `i3.smali`), Flutter widget trees and state transitions, `R11227` closure body, and full Flutter/Gradle build configuration.
+- No live booking, payment, authentication, or licensing services were contacted. No APK or release was published.
