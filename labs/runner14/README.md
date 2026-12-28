@@ -13,7 +13,7 @@ flutter analyze --no-fatal-infos
 flutter build apk --debug --target-platform android-arm64 --no-pub
 ```
 
-The lab application ID ends in runnerlab. Do not install over the original app. Only run with an authorized offline ARM64 Android device, API 26 or newer. No APK was built for this batch.
+The lab application ID ends in runnerlab. Do not install over the original app. Only run with an authorized offline ARM64 Android device, API 26 or newer. [CI run 52269124338](https://github.com/RosendoGaylord/TatkalPro_mobile/actions/runs/52269124338) passed 68/68 baseline Flutter tests and built the isolated ARM64 lab. Device rendering is pending.
 
 1. Wait for the session to be created. Open Trains, Passengers, Review, Payment individually. Confirm both the rendered local label and the pageFinished event before moving on. Expect stages 2, 3, 4, 5.
 2. Go back to Review. The stage should remain 5. Reload and verify the same marker. If Gecko normalizes a data URI differently, the exact marker guard may ignore it. Do not count an unobserved callback as success.

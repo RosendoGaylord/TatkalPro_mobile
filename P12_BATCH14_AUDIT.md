@@ -29,7 +29,11 @@ The progress check is independent of a stop/reset. The separately recovered R687
 
 ## Native integration status
 
-[labs/runner14](labs/runner14/README.md) adds an isolated ARM64 lab for the existing platform-view adapter. It uses four built-in local documents only. No raw APK assets, WebExtension, production credentials, opaque runner payloads or server calls. Packaging preparation tested against selected project files. Android compilation, real callbacks, rendering and process lifecycle remain unverified. The previous 68 Flutter tests belong to B13.
+[labs/runner14](labs/runner14/README.md) adds an isolated ARM64 lab for the existing platform-view adapter. It uses four built-in local documents only. No raw APK assets, WebExtension, production credentials, opaque runner payloads or server calls. [CI run 52269124338](https://github.com/RosendoGaylord/TatkalPro_mobile/actions/runs/52269124338) passed 68/68 baseline Flutter tests and built the isolated ARM64 lab. Device rendering is pending. The SDK executable path was corrected after the first job failed. Commit 03cc9aecfb4adc3ae8436edab6615524b8719d2d produced a 280,088,813-byte debug APK. The job verified the archive, ARM64-only native payload, RunnerLabActivity DEX marker and original libxul.so SHA-256 7eebe4029331905c919c14913b1f68122bcac12357591935400cdd1abff809e0. No APK upload step. The 68 tests exercise flutter_app, not native GeckoView. Real callbacks, rendering and process lifecycle remain unverified.
+
+## Embedded text inventory
+
+A private static pass identified 75 candidate script strings of at least 300 characters, occupying 326,672 bytes after UTF-8 export. Each matched the snapshot graph and an exact byte occurrence in the original ARM64 ELF. The index has 59 referencing regions and 2,043 call and pool records. Syntax-only parsing classified 48 as programs, 1 as a wrapped function body and 26 as incomplete or unparsed fragments. All seven strings with the four runner signal markers fell in the fragment group. No extracted code was run. PC comparisons use lexical overlap for triage only. Neither parser acceptance nor overlap establishes behavioral parity.
 
 ## Remaining recovery
 

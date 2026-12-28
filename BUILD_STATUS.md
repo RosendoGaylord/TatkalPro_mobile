@@ -1,7 +1,7 @@
 # TatkalPro Mobile v1.0.25 — Build Status (`flutter_app/`)
 
 > **P12 Batch 14 · 28 December 2026**  [Runner and browser audit](P12_BATCH14_AUDIT.md) · [Isolated native lab](labs/runner14/README.md)  
-> 21 standalone Dart suites passed. The 464 ARM64 comparisons cover bounded projections. Android compilation, Flutter widget regression and device rendering for the new lab are pending. Main app unchanged.
+> 21 standalone Dart suites passed. The 464 ARM64 comparisons cover bounded projections. [CI run 52269124338](https://github.com/RosendoGaylord/TatkalPro_mobile/actions/runs/52269124338) passed 68/68 baseline Flutter tests and built the isolated ARM64 lab. Device rendering is pending. Main app unchanged.
 
 
 **27 December 2026 · Flutter `3.50.0` (Dart `3.14.0`) · Gradle `9.5.0` · AGP `9.3.1` · Kotlin `2.4.20` · CMake `3.22.1` · NDK `28.2.13676358`**
