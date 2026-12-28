@@ -1,5 +1,9 @@
 # TatkalPro Mobile v1.0.25 — Recovery Handover (P0–P11 Complete)
 
+> **P12 Batch 14 · 28 December 2026**  [Runner and browser audit](P12_BATCH14_AUDIT.md) · [Isolated native lab](labs/runner14/README.md)  
+> 21 standalone Dart suites passed. The 464 ARM64 comparisons cover bounded projections. Android compilation, Flutter widget regression and device rendering for the new lab are pending. Main app unchanged. Private backup/p12-batch14 keeps the B13 archive in place and adds a B14 overlay with its own checksums. See B14/RESTORE.md there.
+
+
 **Updated:** 27 December 2026 (`UTC`) · **Status:** P11 Complete (Batches 1–6) — Ready for P12  
 **Policy:** *Recovery First, Modification Later.*
 

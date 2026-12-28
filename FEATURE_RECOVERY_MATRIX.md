@@ -1,5 +1,9 @@
 # TatkalPro Mobile v1.0.25 — Feature Recovery Matrix
 
+> **P12 Batch 14 · 28 December 2026**  [Runner and browser audit](P12_BATCH14_AUDIT.md) · [Isolated native lab](labs/runner14/README.md)  
+> 21 standalone Dart suites passed. The 464 ARM64 comparisons cover bounded projections. Android compilation, Flutter widget regression and device rendering for the new lab are pending. Main app unchanged. Runner progress, timer and retry gates are partial. Stage 5 does not prove a successful payment.
+
+
 **P11 Audit · 27 December 2026 · Evidence-based per-feature audit (no UI-only or offline-mocked feature counted as fully end-to-end recovered)**
 
 [P11 baseline](P11_BASELINE.md) · [P11 inventory](P11_INVENTORY.md) · [P11 testing](P11_TESTING.md) · [Build status](BUILD_STATUS.md) · [Recovery status](RECOVERY_STATUS.md)

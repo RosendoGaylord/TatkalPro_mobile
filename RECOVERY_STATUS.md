@@ -1,5 +1,9 @@
 # TatkalPro Mobile v1.0.25 recovery
 
+> **P12 Batch 14 · 28 December 2026**  [Runner and browser audit](P12_BATCH14_AUDIT.md) · [Isolated native lab](labs/runner14/README.md)  
+> 21 standalone Dart suites passed. The 464 ARM64 comparisons cover bounded projections. Android compilation, Flutter widget regression and device rendering for the new lab are pending. Main app unchanged.
+
+
 **P11 Batch 6 · 27 December 2026 · Real persistence plugins wired + exact `R8853`/`R7061` binary recovery + P11 debug APK built**
 
 [Feature matrix](FEATURE_RECOVERY_MATRIX.md) · [P11 baseline](P11_BASELINE.md) · [P11 inventory](P11_INVENTORY.md) · [P11 testing](P11_TESTING.md) · [Build status](BUILD_STATUS.md) · [Verification](RECOVERY_TESTING.md) · [Handover](ACCOUNT_HANDOVER.md)

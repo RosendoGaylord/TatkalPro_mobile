@@ -1,5 +1,9 @@
 # Reproducing P1–P11
 
+> **P12 Batch 14 · 28 December 2026**  [Runner and browser audit](P12_BATCH14_AUDIT.md) · [Isolated native lab](labs/runner14/README.md)  
+> 21 standalone Dart suites passed. The 464 ARM64 comparisons cover bounded projections. Android compilation, Flutter widget regression and device rendering for the new lab are pending. Main app unchanged. Run `dart test/p12_b14_events.dart` in source/ for the public offline sequence.
+
+
 Activate the recovery environment (`source /opt/recovery-tools/env.sh`) and work from the recovery branch root.
 
 ```bash
