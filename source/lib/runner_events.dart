@@ -219,6 +219,8 @@ class RunnerReplay {
     await RunnerBrowserControls(_session).goBack();
   }
 
+  Future<void> resetFrames() => _session.frameMode('');
+
   Future<void> reload() async {
     await RunnerBrowserControls(_session).reload();
   }

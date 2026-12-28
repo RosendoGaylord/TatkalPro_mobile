@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import 'gecko_surface.dart';
 import 'runner_events.dart';
 import 'runner_prompt.dart';
+import 'runner_results.dart';
+import 'runner_completion.dart';
 
 void main() => runApp(const MaterialApp(home: RunnerLab()));
 
@@ -25,6 +27,48 @@ class _RunnerLabState extends State<RunnerLab> {
     stage: 0,
   );
   RunnerReplay? runner;
+  late final results = RunnerResults(
+    state,
+    success: false,
+    marked: false,
+    pending: true,
+    timers: {},
+  );
+  late final completion = RunnerCompletion(results);
+  bool paymentPage = false;
+  bool busy = false;
+  Future<void> simulate(RunnerReplay r, String action) async {
+    if (!paymentPage || busy || !state.active) return;
+    setState(() {
+      busy = true;
+    });
+    try {
+      final epoch = state.generation;
+      final receipt = switch (action) {
+        'Sample success' => await results.poll(epoch, () async => '0000000001'),
+        'Sample pending' => results.timeout(epoch),
+        'Sample failure' => results.callback(epoch, 'PAYMENT_FAILED'),
+        _ => throw ArgumentError(action),
+      };
+      if (!mounted) return;
+      completion.apply(
+        receipt,
+        timer: false,
+        lazy: false,
+        resetFrames: r.resetFrames,
+      );
+      setState(() {
+        report = receipt?.status ?? results.paymentNotice?.reason ?? 'Ignored';
+      });
+      await completion.frameReply;
+    } finally {
+      if (mounted)
+        setState(() {
+          busy = false;
+        });
+    }
+  }
+
   String report = 'Starting local GeckoView';
   @override
   void initState() {
@@ -69,11 +113,14 @@ class _RunnerLabState extends State<RunnerLab> {
     if (mounted)
       setState(() {
         report = call.method;
+        paymentPage =
+            call.method == 'pageFinished' && args['url'] == 'paymentoptions';
       });
   }
 
   @override
   void dispose() {
+    state.attached = false;
     channel.setMethodCallHandler(null);
     unawaited(runner?.dispose());
     super.dispose();
@@ -128,6 +175,16 @@ class _RunnerLabState extends State<RunnerLab> {
                 child: SingleChildScrollView(
                   child: Wrap(
                     children: [
+                      if (paymentPage && state.active)
+                        for (final action in const [
+                          'Sample failure',
+                          'Sample pending',
+                          'Sample success',
+                        ])
+                          TextButton(
+                            onPressed: busy ? null : () => simulate(r, action),
+                            child: Text(action),
+                          ),
                       for (final (index, title) in [
                         'Trains',
                         'Passengers',

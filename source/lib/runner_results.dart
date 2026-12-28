@@ -49,7 +49,7 @@ class RunnerResults {
   HistoryIntent? timeout(int epoch) {
     if (!runner.attached || runner.generation != epoch || success || !pending)
       return null;
-    return _finish('PAYMENT_PENDING', '');
+    return projectFinish('PAYMENT_PENDING', '');
   }
 
   // R6232 with +b3 null. R6233/6234 use a modeled R9 callback.
@@ -60,7 +60,7 @@ class RunnerResults {
     final status = i < 0 ? message : message.substring(0, i);
     if (status == 'SUCCESS') {
       if (success) return null;
-      return _finish(status, i < 0 ? '' : message.substring(i + 1));
+      return projectFinish(status, i < 0 ? '' : message.substring(i + 1));
     }
     if (!marked) {
       marked = true;
@@ -83,7 +83,7 @@ class RunnerResults {
   }
 
   // R6235 to R6248, then R16581 through entry to R16582.
-  HistoryIntent? _finish(String status, String value) {
+  HistoryIntent? projectFinish(String status, String value) {
     trace.add(['finish', status, value]);
     marked = true;
     void clean(int id) {

@@ -49,10 +49,14 @@ for name in (
     "runner_exit",
     "runner_prompt",
     "runner_events",
+    "runner_results",
+    "runner_completion",
 ):
     shutil.copy2(root / "source/lib" / (name + ".dart"), lib)
 shutil.copy2(app / "lib/gecko_surface.dart", lib)
 shutil.copy2(lab / "runner_lab.dart", lib / "main.dart")
+(out / "test").mkdir()
+shutil.copy2(lab / "completion_test.dart", out / "test/completion_test.dart")
 (out / "pubspec.yaml").write_text("""name: runner_lab
 publish_to: none
 version: 1.0.0+1
@@ -60,6 +64,9 @@ environment:
   sdk: ^3.14.0
 dependencies:
   flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
     sdk: flutter
 flutter:
   uses-material-design: true
