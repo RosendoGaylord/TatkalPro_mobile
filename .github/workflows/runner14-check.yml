@@ -7,10 +7,10 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Prepare the separate ARM64 fixture project
@@ -27,7 +27,13 @@ jobs:
           cd "$RUNNER_TEMP/runner14"
           flutter config --no-analytics
           flutter --version
-          sdkmanager "platforms;android-37.2"
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export ANDROID_HOME="$sdk"
+          export PATH="$sdk/cmdline-tools/latest/bin:$sdk/platform-tools:$PATH"
+          "$sdk/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2"
+          flutter config --android-sdk "$sdk"
+          flutter precache --android
+          (cd "$GITHUB_WORKSPACE/flutter_app" && mkdir -p assets && flutter pub get && flutter test --no-pub -r expanded)
           flutter pub get
           flutter analyze --no-fatal-infos --no-fatal-warnings
           flutter build apk --debug --target-platform android-arm64 --no-pub
