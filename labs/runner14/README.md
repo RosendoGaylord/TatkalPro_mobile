@@ -19,3 +19,7 @@ The lab application ID ends in runnerlab. Do not install over the original app. 
 2. Go back to Review. The stage should remain 5. Reload and verify the same marker. If Gecko normalizes a data URI differently, the exact marker guard may ignore it. Do not count an unobserved callback as success.
 3. Decline stop and verify the state remains active. Confirm stop and verify stage -1, then reload. The browser should remain open.
 4. Close and reopen the activity. Check that a new session receives events without stale callbacks. Report any platform failures separately from Dart projections.
+
+## B17 result fixtures
+
+Run `flutter test --no-pub -r expanded` in the staged project. Two widget tests use mocked page callbacks and a non-Android fallback surface. On a device, after the local Payment fixture finishes, select Sample failure to send a synthetic PnrBridge notice. Sample success advances the virtual polling clock by two seconds and ends at stage 6. In a fresh session Sample pending advances the virtual grace period by four minutes. This lab records history intents only. Frame mode remains an intercepted call. No extension or remote booking service is started.
