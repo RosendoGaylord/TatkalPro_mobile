@@ -29,7 +29,8 @@
 | `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | `backup/p12-batch5` | `76fa85a615d11f27066a8452a5077c551ad05bf6` | Preserved cumulative P12 Batch 5 archive (`170,382,889` B) |
 | `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | `backup/p12-batch6` | `27c7234860db5cd3445e8b13c977b16012760da0` | Preserved cumulative P12 Batch 6 archive (`172,570,452` B) |
 | `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | `backup/p12-batch7` | `2f21dc1e6fd9c8f418a9c39fa05203acef12f187` | Preserved cumulative P12 Batch 7 archive (`173,347,419` B) |
-| `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | **`backup/p12-batch8`** | **`b3d343cce17a2f4fbdbe54e4ac0a941f19757d0a`** | **LATEST** cumulative P12 Batch 8 archive (`174,117,064` B, SHA-256 `7d3e117778b9ab9ddaa45e9298bdc2fb43c307d0899070d326a04b564381a846`, `16,902` manifest entries, independently cloned & verified) |
+| `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | `backup/p12-batch8` | `b3d343cce17a2f4fbdbe54e4ac0a941f19757d0a` | Preserved cumulative P12 Batch 8 archive (`174,117,064` B) |
+| `RosendoGaylord/TatkalPro-Recovery-Backup` | **Private** | **`backup/p12-batch9`** | **`6975f3185efd297bd6c2a66c19cf8f1aac2040e9`** | **LATEST** cumulative P12 Batch 9 archive (`173,936,360` B, SHA-256 `730ab3097b745467523d9e8a1fec7b53944a9267b1f8f3575bc2419b9a93360d`, `16,922` manifest entries, independently cloned & verified) |
 
 ---
 

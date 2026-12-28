@@ -24,6 +24,6 @@ cd android
 ./gradlew --init-script /path/to/maven-mirror.init.gradle.kts --no-daemon assembleDebug
 ```
 
-[Feature matrix](FEATURE_RECOVERY_MATRIX.md) · [P12-B1](P12_BATCH1_AUDIT.md) · [P12-B2](P12_BATCH2_AUDIT.md) · [P12-B3](P12_BATCH3_AUDIT.md) · [P12-B4](P12_BATCH4_AUDIT.md) · [P12-B5](P12_BATCH5_AUDIT.md) · [P12-B6](P12_BATCH6_AUDIT.md) · [P12-B7](P12_BATCH7_AUDIT.md) · [P12-B8](P12_BATCH8_AUDIT.md) · [Build status](BUILD_STATUS.md) · [Source Dart log](evidence/p12_b8_source_dart.log) · [Flutter log](evidence/p12_b8_flutter_test.log)
+[Feature matrix](FEATURE_RECOVERY_MATRIX.md) · [P12-B1](P12_BATCH1_AUDIT.md) · [P12-B2](P12_BATCH2_AUDIT.md) · [P12-B3](P12_BATCH3_AUDIT.md) · [P12-B4](P12_BATCH4_AUDIT.md) · [P12-B5](P12_BATCH5_AUDIT.md) · [P12-B6](P12_BATCH6_AUDIT.md) · [P12-B7](P12_BATCH7_AUDIT.md) · [P12-B8](P12_BATCH8_AUDIT.md) · [P12-B9](P12_BATCH9_AUDIT.md) · [Build status](BUILD_STATUS.md) · [Source Dart log](evidence/p12_b9_source_dart.log) · [Flutter log](evidence/p12_b9_flutter_test.log)
 
 Never publish debug APKs or commit raw APK assets/recovery evidence to the public repository.
