@@ -1,0 +1,44 @@
+name: Offline runner lab build check
+on:
+  push:
+    branches: [recovery/source-reconstruction]
+    paths: [.github/workflows/runner14-check.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare the separate ARM64 fixture project
+        run: |
+          set -eu
+          python3 labs/runner14/stage.py "$RUNNER_TEMP/runner14"
+          git clone --quiet --depth 1 --branch 3.50.0 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          echo "$JAVA_HOME_21_X64/bin" >> "$GITHUB_PATH"
+      - name: Compile only the local fixture app
+        run: |
+          set -eu
+          cd "$RUNNER_TEMP/runner14"
+          flutter config --no-analytics
+          flutter --version
+          sdkmanager "platforms;android-37.2"
+          flutter pub get
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter build apk --debug --target-platform android-arm64 --no-pub
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,zipfile
+          apk=Path("build/app/outputs/flutter-apk/app-debug.apk")
+          with zipfile.ZipFile(apk) as z:
+              assert z.testzip() is None
+              assert {n.split("/")[1] for n in z.namelist() if n.startswith("lib/") and n.endswith(".so")}=={"arm64-v8a"}
+              assert hashlib.sha256(z.read("lib/arm64-v8a/libxul.so")).hexdigest()=="7eebe4029331905c919c14913b1f68122bcac12357591935400cdd1abff809e0"
+              assert any(b"RunnerLabActivity" in z.read(n) for n in z.namelist() if n.endswith(".dex"))
+              print("ARM64 lab packaged and library matched",apk.stat().st_size)
+          PY
