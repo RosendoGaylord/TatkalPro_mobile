@@ -194,6 +194,10 @@ class RunnerReplay {
       event,
       {'sid': sid, 'ch': channel, 'msg': value, 'url': value},
       onEvent: (kind, text) {
+        if (kind == 'channel' && channel == 'PnrBridge') {
+          if (state.active) _onPnr?.call(text);
+          return;
+        }
         if (kind == 'channel')
           state.status(
             text,
@@ -208,6 +212,15 @@ class RunnerReplay {
     // Do not retain synthetic message bodies beyond dispatch.
     _registry.trace.removeWhere((row) => row.first == 'event');
   }
+
+  // R9220 registers PP[15165] with the R9287 closure. This local adapter
+  // admits only synthetic channel messages supplied by the test harness.
+  void bindPnr(void Function(String value) accept) {
+    _session.channels.add('PnrBridge');
+    _onPnr = accept;
+  }
+
+  void Function(String value)? _onPnr;
 
   Future<void> fixture(int index) async {
     if (index < 0 || index >= 4) throw RangeError.range(index, 0, 3);
@@ -258,7 +271,10 @@ class RunnerReplay {
     return result;
   }
 
-  Future<void> dispose() => _session.dispose();
+  Future<void> dispose() {
+    _onPnr = null;
+    return _session.dispose();
+  }
 }
 
 /// R16783/R16790/R16791. Trace through the first opaque continuation only.

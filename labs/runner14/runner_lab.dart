@@ -8,6 +8,8 @@ import 'runner_events.dart';
 import 'runner_prompt.dart';
 import 'runner_results.dart';
 import 'runner_completion.dart';
+import 'runner_clock.dart';
+import 'fixture_clock.dart';
 
 void main() => runApp(const MaterialApp(home: RunnerLab()));
 
@@ -35,6 +37,13 @@ class _RunnerLabState extends State<RunnerLab> {
     timers: {},
   );
   late final completion = RunnerCompletion(results);
+  final time = FixtureClock();
+  late final clock = RunnerClock(
+    completion,
+    schedule: time.add,
+    sample: () async => '0000000001',
+    resetFrames: () => runner!.resetFrames(),
+  );
   bool paymentPage = false;
   bool busy = false;
   Future<void> simulate(RunnerReplay r, String action) async {
@@ -43,22 +52,27 @@ class _RunnerLabState extends State<RunnerLab> {
       busy = true;
     });
     try {
-      final epoch = state.generation;
-      final receipt = switch (action) {
-        'Sample success' => await results.poll(epoch, () async => '0000000001'),
-        'Sample pending' => results.timeout(epoch),
-        'Sample failure' => results.callback(epoch, 'PAYMENT_FAILED'),
-        _ => throw ArgumentError(action),
-      };
+      switch (action) {
+        case 'Sample success':
+          clock.armPoll();
+          await time.advance(RunnerClock.pollInterval.inMilliseconds);
+        case 'Sample pending':
+          clock.lifecycle(resumed: true);
+          await time.advance(RunnerClock.grace.inMilliseconds);
+        case 'Sample failure':
+          await r.incoming(
+            sid,
+            'channel',
+            'PAYMENT_FAILED',
+            channel: 'PnrBridge',
+          );
+        default:
+          throw ArgumentError(action);
+      }
       if (!mounted) return;
-      completion.apply(
-        receipt,
-        timer: false,
-        lazy: false,
-        resetFrames: r.resetFrames,
-      );
       setState(() {
-        report = receipt?.status ?? results.paymentNotice?.reason ?? 'Ignored';
+        report =
+            completion.status ?? results.paymentNotice?.reason ?? 'Ignored';
       });
       await completion.frameReply;
     } finally {
@@ -94,6 +108,7 @@ class _RunnerLabState extends State<RunnerLab> {
       }
       setState(() {
         runner = replay;
+        replay.bindPnr(clock.pnrMessage);
         report = 'Session created';
       });
     } catch (e) {
@@ -120,6 +135,7 @@ class _RunnerLabState extends State<RunnerLab> {
 
   @override
   void dispose() {
+    clock.cancel();
     state.attached = false;
     channel.setMethodCallHandler(null);
     unawaited(runner?.dispose());

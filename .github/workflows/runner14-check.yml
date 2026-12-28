@@ -37,6 +37,7 @@ jobs:
           flutter pub get
           flutter analyze --no-fatal-infos --no-fatal-warnings
           flutter test --no-pub -r expanded
+          dart "$GITHUB_WORKSPACE/source/test/p12_b17_clock.dart"
           flutter build apk --debug --target-platform android-arm64 --no-pub
           python3 - <<'PY'
           from pathlib import Path

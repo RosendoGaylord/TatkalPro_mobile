@@ -51,6 +51,8 @@ for name in (
     "runner_events",
     "runner_results",
     "runner_completion",
+    "runner_clock",
+    "fixture_clock",
 ):
     shutil.copy2(root / "source/lib" / (name + ".dart"), lib)
 shutil.copy2(app / "lib/gecko_surface.dart", lib)
