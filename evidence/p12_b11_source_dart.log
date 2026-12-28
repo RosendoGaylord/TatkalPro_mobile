@@ -1,0 +1,44 @@
+=== SOURCE DART ANALYZE & ALL SUITES ===
+Analyzing lib, test...
+No issues found!
+--- test/verify.dart ---
+Pool values compared: 74
+Offline checks: 115 passed. Total: 189.
+--- test/models.dart ---
+ARM64 comparisons passed: 434
+Additional local checks passed: 83
+--- test/p3.dart ---
+P3 ARM64 comparisons passed: 486
+P3 additional local checks passed: 50
+--- test/p5.dart ---
+PASS 378 message and result pairs
+--- test/p6.dart ---
+PASS 31 P6 Dart GeckoBridge checks
+--- test/p6_batch2.dart ---
+PASS 522 integrated P6 Batch 2 scenarios (429 Gecko, 93 fallback), 1974 steps (516 incoming), 1158 outgoing calls, 42 view descriptors, dispose-guard + raw-transport + R6259 checks OK
+--- test/p6_batch3.dart ---
+PASS 17 P6 Batch 3 enum & R17470 async checks
+--- test/p7_batch1.dart ---
+PASS 22 P7 Batch 1 SeatsScreenController checks
+--- test/p7_batch3.dart ---
+PASS 40 P7 Batch 3 Live Seats widget checks
+--- test/p8.dart ---
+PASS 37 P8 Batch 1-4 checks (synthetic offline models)
+--- test/p9.dart ---
+PASS 23 P9 Batch 2 & 5 persistence/serializer checks
+--- test/p12_b5_runner.dart ---
+PASS 36 synthetic P12-B5 RunnerSlots checks
+--- test/p12_b6_runner.dart ---
+PASS 19 synthetic P12-B6 checks + 22 reset traces + 40 wrapper traces
+--- test/p12_b7_runner.dart ---
+PASS 18 synthetic P12-B7 runnerPath checks + 21 private replay cases
+--- test/p12_b8_lookup.dart ---
+PASS 15 synthetic P12-B8 lookupTrace checks + 20 private replay cases
+--- test/p12_b9_defaults.dart ---
+PASS 50 synthetic P12-B9 state_defaults checks + 2 constructor traces, 42 refs/37 regions
+--- test/p12_b10_browser.dart ---
+PASS 43 synthetic P12-B10 runner/browser checks (crossed=4608, overlap=1536) + 1536 stop (768 normal, 320 early, 448 late) & 21 controls
+--- test/p12_b11_lifecycle.dart (synthetic only) ---
+PASS 240 synthetic P12-B11 lifecycle checks
+--- test/p12_b11_lifecycle.dart (with private cases.json) ---
+PASS 240 synthetic P12-B11 lifecycle checks + 90 private replay entries (11 labels, 20 marker, 20 cleanup, 32 dispose, 7 gates)
