@@ -1,5 +1,7 @@
 # TatkalPro Mobile v1.0.25 recovery
 
+> **P12 B20** · [Runner handoff](P12_BATCH20_AUDIT.md). Offline only. Restore the B20 overlay after B19. Device scheduling and GeckoView rendering remain open.
+
 > **P12 B19** · [Offline calendar and PC comparison](P12_BATCH19_AUDIT.md). 26 standalone suites passed. Mobile-specific quota and delay differences retained. Android runtime pending.
 
 > **P12 B16–18** · [Runner entry, timers and completion](P12_BATCH16_18_AUDIT.md). The isolated B17 GeckoView lab passed CI. B18 adds standalone start and timing models. 25 Dart suites passed. Android runtime and full booking parity remain unverified. Private overlays continue through `backup/p12-batch18`.

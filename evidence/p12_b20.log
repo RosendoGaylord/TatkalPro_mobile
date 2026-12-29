@@ -1,0 +1,77 @@
+Analyzing lib, test...
+No issues found!
+PASS 24 synthetic handoffs and 6 virtual wake scenarios including offline Gecko completion
+PASS 96 ARM64 handoff projections
+Compiled native replay
+PASS 24 synthetic handoffs and 6 virtual wake scenarios including offline Gecko completion
+PASS 96 ARM64 handoff projections
+test/models.dart
+ARM64 comparisons passed: 434
+Additional local checks passed: 83
+test/p12_b10_browser.dart
+PASS 43 synthetic P12-B10 runner/browser checks (crossed=4608, overlap=1536)
+test/p12_b11_lifecycle.dart
+PASS 240 synthetic P12-B11 lifecycle checks
+test/p12_b12_exit.dart
+PASS 44 synthetic P12-B12 exit/cleanup/transport checks
+test/p12_b13_prompt.dart
+PASS 11 synthetic P12-B13 prompt/browser checks
+test/p12_b14_events.dart
+PASS synthetic Gecko registry, OLD/NEW routing, timer, retry, pages, stop, reload and disposal
+test/p12_b15_results.dart
+PASS synthetic pending, history, duplicate, delayed, error, guard and stage paths
+PASS 4 synthetic notification sequences
+test/p12_b16_completion.dart
+PASS synthetic Gecko routing, pending, late success, deferred frame reply and disposal
+test/p12_b17_clock.dart
+PASS virtual time, replacement, stale timeout and in-flight generation
+PASS offline PnrBridge to result, completion and timer cancellation
+test/p12_b18_start.dart
+PASS offline decline, detach, start, four Gecko markers, payment notice, resume, poll, completion and disposal
+test/p12_b19_calendar.dart
+PASS calendar to runner, four login/search boundaries and quota controls
+test/p12_b20_handoff.dart
+PASS 24 synthetic handoffs and 6 virtual wake scenarios including offline Gecko completion
+test/p12_b5_runner.dart
+PASS 36 synthetic P12-B5 RunnerSlots checks
+test/p12_b6_runner.dart
+PASS 19 synthetic P12-B6 checks
+test/p12_b7_runner.dart
+PASS 18 synthetic P12-B7 runnerPath checks
+test/p12_b8_lookup.dart
+PASS 15 synthetic P12-B8 lookupTrace checks
+test/p12_b9_defaults.dart
+PASS 50 synthetic P12-B9 state_defaults checks
+test/p3.dart
+P3 ARM64 comparisons passed: 486
+P3 additional local checks passed: 50
+test/p5.dart
+PASS 378 message and result pairs
+test/p6.dart
+PASS 31 P6 Dart GeckoBridge checks
+test/p6_batch2.dart
+PASS 522 integrated P6 Batch 2 scenarios (429 Gecko, 93 fallback), 1974 steps (516 incoming), 1158 outgoing calls, 42 view descriptors, dispose-guard + raw-transport + R6259 checks OK
+test/p6_batch3.dart
+PASS 17 P6 Batch 3 enum & R17470 async checks
+test/p7_batch1.dart
+PASS 22 P7 Batch 1 SeatsScreenController checks
+test/p7_batch3.dart
+PASS 40 P7 Batch 3 Live Seats widget checks
+test/p8.dart
+PASS 37 P8 Batch 1-4 checks (synthetic offline models)
+test/p9.dart
+PASS 23 P9 Batch 2 & 5 persistence/serializer checks
+test/verify.dart
+Pool values compared: 74
+Offline checks: 115 passed. Total: 189.
+
+Extended stop checks
+PASS 24 synthetic handoffs and 6 virtual wake scenarios including offline Gecko completion
+PASS stop and decline with a poll already in flight
+PASS 96 ARM64 handoff projections
+Analyzing lib, test...
+No issues found!
+Compiled native replay
+PASS 24 synthetic handoffs and 6 virtual wake scenarios including offline Gecko completion
+PASS stop and decline with a poll already in flight
+PASS 96 ARM64 handoff projections
