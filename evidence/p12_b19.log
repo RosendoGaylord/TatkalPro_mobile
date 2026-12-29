@@ -1,0 +1,38 @@
+Analyzing lib, test...
+No issues found!
+PASS calendar to runner, four login/search boundaries and quota controls
+PASS 1690 pairs: 468 aligned, 520 no fixed time, 390 mobile-only alias, 312 different delays
+Compiled native replay
+PASS calendar to runner, four login/search boundaries and quota controls
+PASS 1690 pairs: 468 aligned, 520 no fixed time, 390 mobile-only alias, 312 different delays
+ARM64 comparisons passed: 434
+Additional local checks passed: 83
+PASS 43 synthetic P12-B10 runner/browser checks (crossed=4608, overlap=1536)
+PASS 240 synthetic P12-B11 lifecycle checks
+PASS 44 synthetic P12-B12 exit/cleanup/transport checks
+PASS 11 synthetic P12-B13 prompt/browser checks
+PASS synthetic Gecko registry, OLD/NEW routing, timer, retry, pages, stop, reload and disposal
+PASS synthetic pending, history, duplicate, delayed, error, guard and stage paths
+PASS 4 synthetic notification sequences
+PASS synthetic Gecko routing, pending, late success, deferred frame reply and disposal
+PASS virtual time, replacement, stale timeout and in-flight generation
+PASS offline PnrBridge to result, completion and timer cancellation
+PASS offline decline, detach, start, four Gecko markers, payment notice, resume, poll, completion and disposal
+PASS calendar to runner, four login/search boundaries and quota controls
+PASS 36 synthetic P12-B5 RunnerSlots checks
+PASS 19 synthetic P12-B6 checks
+PASS 18 synthetic P12-B7 runnerPath checks
+PASS 15 synthetic P12-B8 lookupTrace checks
+PASS 50 synthetic P12-B9 state_defaults checks
+P3 ARM64 comparisons passed: 486
+P3 additional local checks passed: 50
+PASS 378 message and result pairs
+PASS 31 P6 Dart GeckoBridge checks
+PASS 522 integrated P6 Batch 2 scenarios (429 Gecko, 93 fallback), 1974 steps (516 incoming), 1158 outgoing calls, 42 view descriptors, dispose-guard + raw-transport + R6259 checks OK
+PASS 17 P6 Batch 3 enum & R17470 async checks
+PASS 22 P7 Batch 1 SeatsScreenController checks
+PASS 40 P7 Batch 3 Live Seats widget checks
+PASS 37 P8 Batch 1-4 checks (synthetic offline models)
+PASS 23 P9 Batch 2 & 5 persistence/serializer checks
+Pool values compared: 74
+Offline checks: 115 passed. Total: 189.
