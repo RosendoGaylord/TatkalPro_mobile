@@ -308,7 +308,9 @@ class AppStateController extends ChangeNotifier {
   void swapStations() {
     final prior = _priorForPatch();
     if (prior == null) return;
-    (fromStation, toStation) = (toStation, fromStation);
+    final previousFrom = fromStation;
+    fromStation = toStation;
+    toStation = previousFrom;
     _persistPatch(patchSettingsMap(prior, from: fromStation, to: toStation));
     notifyListeners();
   }
