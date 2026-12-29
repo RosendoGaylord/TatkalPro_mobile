@@ -120,13 +120,16 @@ Widget tile(
   String sub,
   VoidCallback action, {
   Color color = blue,
-}) => ListTile(
-  contentPadding: const EdgeInsets.symmetric(horizontal: 10),
-  leading: Icon(icon, color: color),
-  title: label(title),
-  subtitle: sub.isEmpty ? null : hint(sub),
-  trailing: const Icon(Icons.chevron_right, color: grey),
-  onTap: action,
+}) => Material(
+  type: MaterialType.transparency,
+  child: ListTile(
+    contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+    leading: Icon(icon, color: color),
+    title: label(title),
+    subtitle: sub.isEmpty ? null : hint(sub),
+    trailing: const Icon(Icons.chevron_right, color: grey),
+    onTap: action,
+  ),
 );
 Widget choice(String text, bool selected, VoidCallback onTap) => ChoiceChip(
   showCheckmark: false,
